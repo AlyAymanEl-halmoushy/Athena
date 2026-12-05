@@ -168,9 +168,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================
 
     const events = [
-        { day: "12", month: "SEP", title: "ATHENA FIGHT NIGHT", location: "Cairo — Main Arena", type: "MMA & Boxing" },
-        { day: "28", month: "SEP", title: "WARRIOR TRAINING CAMP", location: "ATHENA Academy", type: "Training Camp" },
-        { day: "10", month: "OCT", title: "ATHENA COMBAT CHAMPIONSHIP", location: "Grand Arena", type: "Championship" }
+        { day: "12", month: "SEP", title: "Athena Fight Night", location: "Cairo — Main Arena", type: "MMA & Boxing" },
+        { day: "28", month: "SEP", title: "Warrior Training Camp", location: "ATHENA Academy", type: "Training Camp" },
+        { day: "10", month: "OCT", title: "Athena Combat Championship", location: "Grand Arena", type: "Championship" }
     ];
 
     const eventsList = document.getElementById("eventsList");
