@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap");
+
 :root {
     --bg: #090909;
     --bg-secondary: #111111;
@@ -7,6 +9,8 @@
     --gold: #e5b94c;
     --gold-light: #f2ce68;
     --border: rgba(255, 255, 255, 0.09);
+
+    --font-heading: "Black Ops One", Impact, "Arial Black", sans-serif;
 }
 
 * {
@@ -643,4 +647,24 @@ body[data-sport="wrestling"] {
     --h1-spacing: 7px;
     --h1-size-md: 80px;
     --h1-size-sm: 55px;
+}
+
+
+/* =========================================================
+   HEADING FONT
+   Change --font-heading in :root (and the @import on line 1)
+   to change the font of every heading below at once.
+   Black Ops One has a single weight, so font-weight is 400
+   to stop the browser from faking a bold version.
+   ========================================================= */
+
+.logo,
+.footer-logo,
+.hero h1,
+.section-heading h2,
+.info-card h3,
+.training-card h3,
+.cta h2 {
+    font-family: var(--font-heading);
+    font-weight: 400;
 }
