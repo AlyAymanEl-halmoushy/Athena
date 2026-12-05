@@ -10,6 +10,8 @@
     --danger: #8d2020;
     --max-width: 1200px;
     --nav-height: 78px;
+
+    --font-heading: 'Black Ops One', Impact, 'Arial Black', sans-serif;
 }
 
 
@@ -99,7 +101,7 @@ section[id] {
 }
 
 .logo-text {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--font-heading);
     font-size: 31px;
     letter-spacing: 3px;
     color: var(--gold);
@@ -305,8 +307,8 @@ section[id] {
 
 .hero-title {
     margin-top: 20px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(65px, 9vw, 125px);
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 7vw, 100px);
     line-height: 0.86;
     letter-spacing: 2px;
     text-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
@@ -347,7 +349,7 @@ section[id] {
 
 .stat-number {
     display: block;
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--font-heading);
     color: var(--gold);
     font-size: 38px;
     line-height: 1;
@@ -427,8 +429,8 @@ section[id] {
 
 .section-title {
     margin-top: 12px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(48px, 6vw, 76px);
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 4.6vw, 58px);
     line-height: 0.95;
     letter-spacing: 1px;
 }
@@ -530,7 +532,7 @@ section[id] {
 }
 
 .card-content h3 {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--font-heading);
     font-size: 29px;
     letter-spacing: 1px;
 }
@@ -627,7 +629,7 @@ section[id] {
 }
 
 .fighter-info h3 {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--font-heading);
     font-size: 28px;
     letter-spacing: 1px;
 }
@@ -670,7 +672,7 @@ section[id] {
 
 .event-date .day {
     display: block;
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--font-heading);
     color: var(--gold);
     font-size: 42px;
     line-height: 1;
@@ -684,7 +686,7 @@ section[id] {
 }
 
 .event-info h3 {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--font-heading);
     font-size: 28px;
     letter-spacing: 1px;
 }
@@ -751,7 +753,7 @@ section[id] {
 
 .news-content h3 {
     margin-top: 9px;
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--font-heading);
     font-size: 26px;
     line-height: 1.05;
 }
@@ -798,8 +800,8 @@ section[id] {
 }
 
 .cta-content h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(50px, 7vw, 82px);
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5.5vw, 66px);
     line-height: 1;
 }
 
@@ -1466,7 +1468,7 @@ body.light-mode .footer {
 
 .nutrition-result-card strong {
     margin-top: 7px;
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--font-heading);
     font-size: 48px;
     line-height: 1;
 }
@@ -1866,4 +1868,27 @@ body.light-mode .success-notification b {
 .discipline-card:hover::after {
     opacity: 1;
     transform: translateY(0);
+}
+
+
+/* =========================================================
+   HEADING FONT
+   Change --font-heading in :root (and the font link in
+   index.html) to change every heading font at once.
+   Black Ops One has a single weight, so font-weight is 400
+   to stop the browser from faking a bold version.
+   ========================================================= */
+
+.logo-text,
+.hero-title,
+.stat-number,
+.section-title,
+.card-content h3,
+.fighter-info h3,
+.event-date .day,
+.event-info h3,
+.news-content h3,
+.cta-content h2,
+.nutrition-result-card strong {
+    font-weight: 400;
 }
