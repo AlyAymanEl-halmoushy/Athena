@@ -14,6 +14,8 @@
     --text: #ffffff;
     --muted: #888888;
     --error: #d95757;
+
+    --font-heading: 'Black Ops One', Impact, 'Arial Black', sans-serif;
 }
 
 html,
@@ -159,7 +161,7 @@ body {
 }
 
 .logo-text {
-    font-family: "Bebas Neue", sans-serif;
+    font-family: var(--font-heading);
     font-size: 40px;
     letter-spacing: 4px;
     color: var(--gold);
@@ -250,7 +252,7 @@ body {
 }
 
 .signin-header h1 {
-    font-family: "Bebas Neue", sans-serif;
+    font-family: var(--font-heading);
 
     font-size: 60px;
     line-height: 1;
@@ -875,4 +877,73 @@ body {
     .signin-options {
         gap: 15px;
     }
+}
+
+
+/* =========================================================
+   HEADING FONT
+   Change --font-heading in :root (and the font link in the
+   HTML page) to change the heading font.
+   Black Ops One has a single weight, so font-weight is 400
+   to stop the browser from faking a bold version.
+   ========================================================= */
+
+.logo-text,
+.signin-header h1 {
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   RESET PASSWORD PANEL
+   ========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+.reset-note {
+    margin-bottom: 22px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+.back-to-signin {
+    display: block;
+
+    margin-top: 20px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.back-to-signin:hover {
+    color: var(--gold);
+}
+
+.signin-button:disabled {
+    cursor: not-allowed;
+}
+
+/* the entrance animation should not replay slowly when switching panels */
+#resetForm .input-group,
+#resetForm .signin-button {
+    animation-delay: 0.05s;
+    animation-duration: 0.4s;
+}
+
+.no-intro,
+.no-intro * {
+    animation: none !important;
 }

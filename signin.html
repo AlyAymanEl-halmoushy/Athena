@@ -7,7 +7,7 @@
     <title>ATHENA — Sign In</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="stylesignin.css">
 </head>
@@ -37,7 +37,7 @@
                     <span class="section-tag">WELCOME BACK</span>
 
                     <h1>
-                        SIGN <span>IN</span>
+                        Sign <span>In</span>
                     </h1>
 
                     <div class="title-line"></div>
@@ -124,11 +124,89 @@
 
                 </form>
 
-                <div class="divider">
+                <form id="resetForm" novalidate hidden>
+
+                    <p class="reset-note" id="resetNote">
+                        Enter your email and we'll send you a reset code.
+                    </p>
+
+                    <div class="input-group">
+                        <label for="resetEmail">EMAIL</label>
+
+                        <div class="input-wrapper">
+                            <input
+                                type="email"
+                                id="resetEmail"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                            >
+
+                            <span class="input-line"></span>
+                        </div>
+
+                        <small class="input-error" id="resetEmailError"></small>
+                    </div>
+
+                    <div id="resetStep2" hidden>
+
+                        <div class="input-group">
+                            <label for="resetCode">RESET CODE</label>
+
+                            <div class="input-wrapper">
+                                <input
+                                    type="text"
+                                    id="resetCode"
+                                    placeholder="6-digit code"
+                                    inputmode="numeric"
+                                    maxlength="6"
+                                    autocomplete="one-time-code"
+                                >
+
+                                <span class="input-line"></span>
+                            </div>
+
+                            <small class="input-error" id="resetCodeError"></small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="resetPassword">NEW PASSWORD</label>
+
+                            <div class="input-wrapper">
+                                <input
+                                    type="password"
+                                    id="resetPassword"
+                                    placeholder="Create a new password"
+                                    autocomplete="new-password"
+                                >
+
+                                <span class="input-line"></span>
+                            </div>
+
+                            <small class="input-error" id="resetPasswordError"></small>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="signin-button"
+                        id="resetButton"
+                    >
+                        <span class="button-text">SEND CODE</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <div class="signin-message" id="resetMessage"></div>
+
+                    <a href="#" id="backToSignin" class="back-to-signin">← Back to sign in</a>
+
+                </form>
+
+                <div class="divider" data-signin-only>
                     <span>OR</span>
                 </div>
 
-                <div class="register-link">
+                <div class="register-link" data-signin-only>
                     <p>Don't have an ATHENA account?</p>
 
                     <a href="join.html" id="createAccount">
@@ -146,6 +224,7 @@
 
     </div>
 
+    <script src="auth.js"></script>
     <script src="signinscript.js"></script>
 
 </body>

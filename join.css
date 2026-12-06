@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@300;400;600;800&display=swap');
 
 :root {
     --bg: #0a0a0a;
@@ -9,6 +9,8 @@
     --white: #f5f5f5;
     --muted: #9b9b9b;
     --border: rgba(201, 162, 39, 0.25);
+
+    --font-heading: 'Black Ops One', Impact, 'Arial Black', sans-serif;
 }
 
 * {
@@ -329,9 +331,9 @@ input {
 .join-header h1 {
     margin-top: 15px;
 
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--font-heading);
 
-    font-size: clamp(55px, 8vw, 82px);
+    font-size: clamp(36px, 5.6vw, 62px);
 
     line-height: 0.9;
 
@@ -419,7 +421,7 @@ input {
 .card-number {
     color: #555;
 
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--font-heading);
 
     font-size: 22px;
 
@@ -897,3 +899,16 @@ body.light-mode .theme-toggle {
     }
 }
 
+
+/* =========================================================
+   HEADING FONT
+   Change --font-heading in :root (and the font link in the
+   HTML page) to change the heading font.
+   Black Ops One has a single weight, so font-weight is 400
+   to stop the browser from faking a bold version.
+   ========================================================= */
+
+.join-header h1,
+.card-number {
+    font-weight: 400;
+}

@@ -1,3 +1,10 @@
+/* ATHENA join (create account) page (uses auth.js) */
+
+// already signed in -> go straight to the main page
+if (window.AthenaAuth && AthenaAuth.user()) {
+    window.location.replace("index.html");
+}
+
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 
@@ -14,11 +21,21 @@ const strengthBar = document.getElementById("strengthBar");
 const strengthText = document.getElementById("strengthText");
 
 const terms = document.getElementById("terms");
+const createButton = document.getElementById("createAccount");
+
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const passwordError = document.getElementById("passwordError");
+const confirmError = document.getElementById("confirmError");
+const termsError = document.getElementById("termsError");
 
 
 /* ==================== THEME ==================== */
 
-const savedTheme = localStorage.getItem("athenaTheme");
+let savedTheme = null;
+try {
+    savedTheme = localStorage.getItem("athenaTheme");
+} catch (e) { /* storage blocked */ }
 
 if (savedTheme === "light") {
     document.body.classList.add("light-mode");
@@ -26,7 +43,6 @@ if (savedTheme === "light") {
 } else {
     themeIcon.textContent = "☀";
 }
-
 
 themeToggle.addEventListener("click", () => {
 
@@ -36,10 +52,9 @@ themeToggle.addEventListener("click", () => {
 
     themeIcon.textContent = isLight ? "☾" : "☀";
 
-    localStorage.setItem(
-        "athenaTheme",
-        isLight ? "light" : "dark"
-    );
+    try {
+        localStorage.setItem("athenaTheme", isLight ? "light" : "dark");
+    } catch (e) { /* storage blocked */ }
 });
 
 
@@ -47,17 +62,12 @@ themeToggle.addEventListener("click", () => {
 
 passwordToggle.addEventListener("click", () => {
 
-    const isPassword =
-        password.type === "password";
+    const isPassword = password.type === "password";
 
-    password.type =
-        isPassword ? "text" : "password";
+    password.type = isPassword ? "text" : "password";
+    confirmPassword.type = isPassword ? "text" : "password";
 
-    confirmPassword.type =
-        isPassword ? "text" : "password";
-
-    passwordToggle.textContent =
-        isPassword ? "HIDE" : "SHOW";
+    passwordToggle.textContent = isPassword ? "HIDE" : "SHOW";
 });
 
 
@@ -69,266 +79,143 @@ password.addEventListener("input", () => {
 
     let strength = 0;
 
-    if (value.length >= 6) {
-        strength++;
-    }
+    if (value.length >= 6) strength++;
+    if (value.length >= 10) strength++;
+    if (/[A-Z]/.test(value)) strength++;
+    if (/[0-9]/.test(value)) strength++;
+    if (/[^A-Za-z0-9]/.test(value)) strength++;
 
-    if (value.length >= 10) {
-        strength++;
-    }
-
-    if (/[A-Z]/.test(value)) {
-        strength++;
-    }
-
-    if (/[0-9]/.test(value)) {
-        strength++;
-    }
-
-    if (/[^A-Za-z0-9]/.test(value)) {
-        strength++;
-    }
-
-
-    const percentage =
-        Math.min(strength * 20, 100);
-
-    strengthBar.style.width =
-        `${percentage}%`;
-
+    strengthBar.style.width = `${Math.min(strength * 20, 100)}%`;
 
     if (value.length === 0) {
-
-        strengthText.textContent =
-            "PASSWORD STRENGTH";
-
+        strengthText.textContent = "PASSWORD STRENGTH";
     } else if (strength <= 2) {
-
-        strengthText.textContent =
-            "WEAK";
-
+        strengthText.textContent = "WEAK";
     } else if (strength <= 4) {
-
-        strengthText.textContent =
-            "GOOD";
-
+        strengthText.textContent = "GOOD";
     } else {
-
-        strengthText.textContent =
-            "STRONG";
+        strengthText.textContent = "STRONG";
     }
 });
 
 
-/* ==================== VALIDATION ==================== */
+/* ==================== VALIDATION HELPERS ==================== */
 
 function setError(input, errorElement, message) {
-
     input.classList.add("invalid");
-
     errorElement.textContent = message;
 }
 
-
 function clearError(input, errorElement) {
-
     input.classList.remove("invalid");
-
     errorElement.textContent = "";
 }
+
+// clear a field's error as soon as the person edits it
+[
+    [fullName, nameError],
+    [email, emailError],
+    [password, passwordError],
+    [confirmPassword, confirmError]
+].forEach(([input, errorElement]) => {
+    input.addEventListener("input", () => clearError(input, errorElement));
+});
+
+terms.addEventListener("change", () => {
+    if (terms.checked) termsError.textContent = "";
+});
 
 
 /* ==================== FORM ==================== */
 
-joinForm.addEventListener("submit", (event) => {
+joinForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
-
-    const nameError =
-        document.getElementById("nameError");
-
-    const emailError =
-        document.getElementById("emailError");
-
-    const passwordError =
-        document.getElementById("passwordError");
-
-    const confirmError =
-        document.getElementById("confirmError");
-
-    const termsError =
-        document.getElementById("termsError");
-
-
     let valid = true;
-
 
     /* NAME */
 
     if (fullName.value.trim().length < 2) {
-
-        setError(
-            fullName,
-            nameError,
-            "Please enter your full name."
-        );
-
+        setError(fullName, nameError, "Please enter your full name.");
         valid = false;
-
     } else {
-
-        clearError(
-            fullName,
-            nameError
-        );
+        clearError(fullName, nameError);
     }
-
 
     /* EMAIL */
 
-    const emailPattern =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-
-    if (!emailPattern.test(email.value.trim())) {
-
-        setError(
-            email,
-            emailError,
-            "Please enter a valid email address."
-        );
-
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        setError(email, emailError, "Please enter a valid email address.");
         valid = false;
-
     } else {
-
-        clearError(
-            email,
-            emailError
-        );
+        clearError(email, emailError);
     }
-
 
     /* PASSWORD */
 
     if (password.value.length < 6) {
-
-        setError(
-            password,
-            passwordError,
-            "Password must contain at least 6 characters."
-        );
-
+        setError(password, passwordError, "Password must contain at least 6 characters.");
         valid = false;
-
     } else {
-
-        clearError(
-            password,
-            passwordError
-        );
+        clearError(password, passwordError);
     }
-
 
     /* CONFIRM PASSWORD */
 
-    if (
-        confirmPassword.value !==
-        password.value
-    ) {
-
-        setError(
-            confirmPassword,
-            confirmError,
-            "Passwords do not match."
-        );
-
+    if (confirmPassword.value !== password.value) {
+        setError(confirmPassword, confirmError, "Passwords do not match.");
         valid = false;
-
     } else {
-
-        clearError(
-            confirmPassword,
-            confirmError
-        );
+        clearError(confirmPassword, confirmError);
     }
-
 
     /* TERMS */
 
     if (!terms.checked) {
-
-        termsError.textContent =
-            "You must accept the Terms & Conditions.";
-
+        termsError.textContent = "You must accept the Terms & Conditions.";
         valid = false;
-
     } else {
-
         termsError.textContent = "";
     }
-
 
     if (!valid) {
         return;
     }
 
+    /* ==================== CREATE THE ACCOUNT ==================== */
 
-    /* ==================== SAVE USER ==================== */
+    createButton.disabled = true;
+    createButton.textContent = "CREATING...";
 
-    const user = {
+    try {
+        await AthenaAuth.register({
+            name: fullName.value,
+            email: email.value,
+            password: password.value
+        });
 
-        name: fullName.value.trim(),
+        createButton.textContent = "ACCOUNT CREATED ✓";
 
-        email: email.value.trim(),
+        setTimeout(() => {
+            window.location.href = "index.html?joined=true";
+        }, 800);
 
-        joinedAt: new Date().toISOString()
+    } catch (error) {
 
-    };
+        createButton.disabled = false;
+        createButton.textContent = "CREATE ACCOUNT →";
 
+        const fields = {
+            name: [fullName, nameError],
+            email: [email, emailError],
+            password: [password, passwordError]
+        };
 
-    localStorage.setItem(
-        "athenaUser",
-        JSON.stringify(user)
-    );
-
-
-    /* ==================== SUCCESS ==================== */
-
-    const joinButton =
-        document.getElementById("joinButton");
-
-    joinButton.innerHTML =
-        "<span>ACCOUNT CREATED ✓</span>";
-
-    joinButton.style.pointerEvents =
-        "none";
-
-
-    setTimeout(() => {
-
-        window.location.href =
-            "index.html";
-
-    }, 900);
-    document.getElementById("createAccount").addEventListener("click", function () {
-    const email = document.getElementById("joinEmail").value.trim();
-
-    if (!email) {
-        alert("Please enter your email.");
-        return;
+        if (fields[error.field]) {
+            setError(fields[error.field][0], fields[error.field][1], error.message);
+        } else {
+            termsError.textContent = error.message;
+        }
     }
-
-    if (!email.includes("@")) {
-        alert("Please enter a valid email.");
-        return;
-    }
-
-    localStorage.setItem("athenaEmail", email);
-
-    window.location.href = "index.html?joined=true";
-    
 });
-});
-
