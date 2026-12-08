@@ -171,12 +171,11 @@ section[id] {
     white-space: nowrap;
     will-change: transform;
     backface-visibility: hidden;
-    transition: transform 0.25s ease, background 0.25s ease,
-                color 0.25s ease, box-shadow 0.25s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .btn:active {
-    transform: translateY(0) scale(0.97);
+    transform: translateY(1px);
 }
 
 .btn-primary {
@@ -186,12 +185,10 @@ section[id] {
 
 .btn-primary:hover {
     background: var(--gold-light);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(201, 162, 39, 0.22);
 }
 
 .btn-primary:active {
-    transform: translateY(0) scale(0.97);
+    transform: translateY(1px);
 }
 
 .btn-ghost {
@@ -202,8 +199,6 @@ section[id] {
 .btn-ghost:hover {
     background: var(--gold);
     color: #080808;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(201, 162, 39, 0.22);
 }
 
 .btn-outline {
@@ -214,8 +209,6 @@ section[id] {
 .btn-outline:hover {
     background: var(--gold);
     color: #080808;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(201, 162, 39, 0.22);
 }
 
 /* Hero buttons: identical size and animation */
@@ -957,10 +950,6 @@ section[id] {
         grid-template-columns: 1fr 1fr;
     }
 
-    .nutrition-grid {
-        grid-template-columns: 1fr;
-    }
-
     .event-card {
         grid-template-columns: 80px 1fr;
     }
@@ -1025,8 +1014,7 @@ section[id] {
     .disciplines-grid,
     .fighters-grid,
     .news-grid,
-    .footer-grid,
-    .nutrition-results {
+    .footer-grid {
         grid-template-columns: 1fr;
     }
 
@@ -1250,8 +1238,7 @@ body.light-mode .section-dark {
 
 body.light-mode .section-tag,
 body.light-mode .fighter-info p,
-body.light-mode .news-date,
-body.light-mode .nutrition-result-label {
+body.light-mode .news-date {
     color: var(--gold-light);
 }
 
@@ -1349,194 +1336,341 @@ body.light-mode .footer {
 
 
 
-/* ==================== NUTRITION ==================== */
+/* ==================== NUTRITION (CALCULATOR) ==================== */
 
-.nutrition-grid {
+.calc-layout {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 35px;
-    align-items: stretch;
+    grid-template-columns: 1fr 410px;
+    gap: 60px;
+    align-items: center;
+    max-width: 960px;
+    margin: 0 auto;
 }
 
-.nutrition-form {
-    padding: 30px;
-    background: var(--card);
-    border: 1px solid #252525;
-}
-
-.nutrition-input-group {
-    margin-bottom: 18px;
-}
-
-.nutrition-input-group label {
-    display: block;
-    margin-bottom: 7px;
-    color: var(--gold-light);
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-}
-
-.nutrition-input-group input,
-.nutrition-input-group select {
-    width: 100%;
-    padding: 13px 14px;
-    background: #0d0d0d;
-    border: 1px solid #303030;
-    color: var(--white);
-    outline: none;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    transition: border-color 0.25s ease;
-}
-
-.nutrition-input-group input:focus,
-.nutrition-input-group select:focus {
-    border-color: var(--gold);
-}
-
-.nutrition-input-group input::placeholder {
-    color: #666;
-}
-
-.nutrition-input-group select {
-    cursor: pointer;
-}
-
-.nutrition-input-group select option {
-    background: #151515;
-    color: #fff;
-}
-
-.nutrition-calculate {
-    width: 100%;
-    margin-top: 5px;
-}
-
-.nutrition-error {
-    min-height: 20px;
-    margin-top: 12px;
-    color: #d85b5b;
-    font-size: 11px;
-}
-
-.nutrition-results {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-.nutrition-result-card {
-    min-height: 190px;
-    padding: 28px;
-    background: var(--card);
-    border: 1px solid #252525;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.nutrition-result-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--gold);
-}
-
-.nutrition-result-card.featured {
-    border-color: var(--gold);
-    background:
-        radial-gradient(
-            circle at center,
-            rgba(201, 162, 39, 0.12),
-            transparent 65%
-        ),
-        var(--card);
-}
-
-.nutrition-result-icon {
-    font-size: 25px;
-    margin-bottom: 12px;
-}
-
-.nutrition-result-label {
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.nutrition-result-card strong {
-    margin-top: 7px;
+.calc-guide-title {
+    margin-bottom: 26px;
     font-family: var(--font-heading);
-    font-size: 48px;
-    line-height: 1;
+    font-weight: 400;
+    font-size: 30px;
+    letter-spacing: 1px;
 }
 
-.nutrition-result-card small {
-    margin-top: 8px;
+.calc-steps {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 26px;
+    list-style: none;
+}
+
+.calc-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.calc-steps li b {
+    flex: 0 0 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: #111111;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 17px;
+}
+
+.calc-steps strong {
+    color: var(--white);
+    font-weight: 700;
+}
+
+.calc-formula {
+    margin-bottom: 22px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
 }
 
 .nutrition-note {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 20px;
-    padding: 15px 18px;
-    border-left: 2px solid var(--gold);
-    background: rgba(201, 162, 39, 0.05);
+    padding: 14px 18px;
+    border-left: 3px solid var(--gold);
+    background: rgba(201, 162, 39, 0.06);
 }
 
-.nutrition-note span {
-    font-size: 18px;
+.nutrition-note strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
 .nutrition-note p {
     color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ---------- the calculator itself (a physical object: same colors in both themes) ---------- */
+
+.calculator {
+    width: 100%;
+    max-width: 410px;
+    margin: 0 auto;
+    padding: 22px 22px 24px;
+    background: linear-gradient(#272727, #1a1a1a);
+    border: 1px solid #000000;
+    border-radius: 16px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 8px 0 #0b0b0b,
+        0 22px 34px rgba(0, 0, 0, 0.35);
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.calc-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.calc-brand-name {
+    color: #c9a227;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: 4px;
+}
+
+.calc-brand-model {
+    color: #7a7a7a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.calc-display {
+    min-height: 118px;
+    margin-bottom: 10px;
+    padding: 10px 14px 9px;
+    background: #d6cd9a;
+    border: 2px solid #0c0c0c;
+    border-radius: 6px;
+    box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.35);
+    color: #1a1608;
+}
+
+.calc-display-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0.75;
+}
+
+.calc-display-main {
+    min-height: 58px;
+    overflow: hidden;
+    font-family: var(--font-heading);
+    font-size: 46px;
+    line-height: 1.25;
+    letter-spacing: 2px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.calc-display-sub {
+    min-height: 16px;
+    overflow: hidden;
+    color: #3b3414;
     font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-/* ==================== NUTRITION LIGHT MODE ==================== */
-
-
-body.light-mode .nutrition-form,
-body.light-mode .nutrition-result-card {
-    background: var(--card);
-    border: none;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+.calc-display-sub.is-error {
+    color: #8d2020;
+    font-weight: 800;
 }
 
-body.light-mode .nutrition-result-card.featured {
-    border: none;
+.calc-memory {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    gap: 6px;
+    margin-bottom: 14px;
 }
 
-body.light-mode .nutrition-input-group input,
-body.light-mode .nutrition-input-group select {
-    background: #f3f1ea;
-    border: none;
-    color: #111111;
+.calc-memory-cell {
+    min-width: 0;
+    padding: 6px 9px;
+    background: #0e0e0e;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
 }
 
-body.light-mode .nutrition-input-group input:focus,
-body.light-mode .nutrition-input-group select:focus {
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.35);
+.calc-memory-cell span {
+    display: block;
+    color: #7d7d7d;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
 
-body.light-mode .nutrition-input-group select option {
-    background: #ffffff;
-    color: #111111;
+.calc-memory-cell strong {
+    display: block;
+    overflow: hidden;
+    color: #e5c45a;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-body.light-mode .nutrition-note {
-    border: none;
+.calc-row {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 9px;
 }
 
+.calc-row-3 { grid-template-columns: repeat(3, 1fr); }
+.calc-row-2 { grid-template-columns: repeat(2, 1fr); }
+.calc-row-5 { grid-template-columns: repeat(5, 1fr); }
 
+.calc-caption {
+    margin: 4px 0 6px;
+    color: #8a8a8a;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
 
-/* ==================== CHATBOT ==================== */
+.calc-pad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 46px;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ---------- keys: plain, classic, raised keys (no glow) ---------- */
+
+.ckey {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 4px;
+    background: linear-gradient(#4b4b4b, #363636);
+    border: 1px solid #000000;
+    border-radius: 6px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 3px 0 #090909;
+    color: #f1f1f1;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    transition: background 0.12s ease;
+}
+
+.ckey:hover {
+    background: linear-gradient(#585858, #414141);
+}
+
+.ckey:active,
+.ckey.is-pressed {
+    transform: translateY(3px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 0 0 #090909;
+}
+
+.ckey.is-on,
+.ckey-equals {
+    background: linear-gradient(#e5c45a, #c9a227);
+    border-color: #5c4a0d;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 3px 0 #4a3a08;
+    color: #141414;
+}
+
+.ckey.is-on:hover,
+.ckey-equals:hover {
+    background: linear-gradient(#ecd070, #d1aa2c);
+}
+
+.ckey.is-on:active,
+.ckey-equals:active,
+.ckey-equals.is-pressed {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 0 0 #4a3a08;
+}
+
+.ckey-small {
+    min-height: 36px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ckey-field {
+    min-height: 54px;
+    gap: 2px;
+}
+
+.ckey-name {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.ckey-value {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ckey-clear {
+    background: linear-gradient(#a33a3a, #7d2525);
+    font-size: 14px;
+}
+
+.ckey-clear:hover {
+    background: linear-gradient(#b04545, #8a2b2b);
+}
+
+.ckey-equals {
+    grid-row: span 2;
+    min-height: 100%;
+    font-size: 30px;
+}
+
+.ckey-zero {
+    grid-column: span 2;
+}
+
+.ckey.is-missing {
+    background: linear-gradient(#7a2f2f, #5a2222);
+    border-color: #000000;
+}
+
+/* ==================== CHATBOT (ROBOT) ==================== */
 
 .chatbot-section {
     background:
@@ -1548,17 +1682,229 @@ body.light-mode .nutrition-note {
         var(--bg);
 }
 
-.chatbot-container {
-    width: min(850px, 100%);
+.chat-layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 50px;
+    align-items: center;
+    max-width: 1000px;
     margin: 0 auto;
+}
+
+.robot-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+/* the robot is drawn in em units, so changing font-size resizes all of it */
+
+.robot {
+    width: 24em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 10px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.robot-antenna {
+    position: relative;
+    width: 0.7em;
+    height: 3.4em;
+    background: #4a4a4a;
+    border: 0.2em solid #0a0a0a;
+    border-bottom: 0;
+    border-radius: 0.3em 0.3em 0 0;
+}
+
+.robot-antenna::before {
+    content: "";
+    position: absolute;
+    top: -1.5em;
+    left: 50%;
+    width: 1.8em;
+    height: 1.8em;
+    margin-left: -0.9em;
+    background: #c9a227;
+    border: 0.3em solid #0a0a0a;
+    border-radius: 50%;
+}
+
+.robot-head {
+    position: relative;
+    width: 24em;
+    height: 20em;
+    padding: 1.8em;
+    background: linear-gradient(#313131, #1d1d1d);
+    border: 0.3em solid #0a0a0a;
+    border-radius: 2.4em;
+    box-shadow:
+        inset 0 0.2em 0 rgba(255, 255, 255, 0.1),
+        0 0.6em 0 #0a0a0a;
+    will-change: transform;
+}
+
+.robot-ear {
+    position: absolute;
+    top: 6.2em;
+    width: 1.8em;
+    height: 6em;
+    background: linear-gradient(#c9a227, #8a6d0b);
+    border: 0.3em solid #0a0a0a;
+    border-radius: 0.6em;
+}
+
+.robot-ear-left  { left: -2em; }
+.robot-ear-right { right: -2em; }
+
+.robot-bolt {
+    position: absolute;
+    width: 0.9em;
+    height: 0.9em;
+    background: #5a5a5a;
+    border: 0.2em solid #0a0a0a;
+    border-radius: 50%;
+}
+
+.robot-bolt-1 { top: 0.7em;    left: 0.7em; }
+.robot-bolt-2 { top: 0.7em;    right: 0.7em; }
+.robot-bolt-3 { bottom: 0.7em; left: 0.7em; }
+.robot-bolt-4 { bottom: 0.7em; right: 0.7em; }
+
+.robot-face {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.7em 0 1.5em;
+    background: #090909;
+    border: 0.25em solid #000000;
+    border-radius: 1.4em;
+    box-shadow: inset 0 0.3em 0.6em rgba(0, 0, 0, 0.8);
+}
+
+.robot-eyes {
+    display: flex;
+    gap: 2.6em;
+}
+
+.robot-eye {
+    position: relative;
+    width: 6.4em;
+    height: 6.4em;
+    overflow: hidden;
+    background: #ececec;
+    border: 0.4em solid #2b2b2b;
+    border-radius: 50%;
+}
+
+.robot-iris {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3em;
+    height: 3em;
+    margin: -1.5em 0 0 -1.5em;
+    display: grid;
+    place-items: center;
+    background: #c9a227;
+    border-radius: 50%;
+    will-change: transform;
+}
+
+.robot-pupil {
+    width: 1.3em;
+    height: 1.3em;
+    background: #050505;
+    border-radius: 50%;
+}
+
+.robot-lid {
+    position: absolute;
+    inset: 0;
+    background: #2b2b2b;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.09s ease;
+}
+
+.robot.is-blinking .robot-lid {
+    transform: scaleY(1);
+}
+
+.robot-mouth {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    height: 2.4em;
+}
+
+.robot-mouth i {
+    display: block;
+    width: 1em;
+    height: 0.6em;
+    background: #555555;
+    border-radius: 0.2em;
+}
+
+.robot.is-speaking .robot-mouth i {
+    background: #c9a227;
+    animation: robotTalk 0.45s ease-in-out infinite alternate;
+}
+
+.robot.is-speaking .robot-mouth i:nth-child(2) { animation-delay: 0.08s; }
+.robot.is-speaking .robot-mouth i:nth-child(3) { animation-delay: 0.16s; }
+.robot.is-speaking .robot-mouth i:nth-child(4) { animation-delay: 0.24s; }
+.robot.is-speaking .robot-mouth i:nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes robotTalk {
+    from { height: 0.6em; }
+    to   { height: 2.2em; }
+}
+
+.robot-neck {
+    width: 7em;
+    height: 1.6em;
+    background: linear-gradient(90deg, #222222, #3a3a3a, #222222);
+    border: 0.3em solid #0a0a0a;
+    border-top: 0;
+    border-bottom: 0;
+}
+
+.robot-plate {
+    width: 17em;
+    padding: 0.55em 0 0.45em;
+    background: linear-gradient(#313131, #1f1f1f);
+    border: 3px solid #0a0a0a;
+    border-radius: 12px 12px 6px 6px;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.1),
+        0 5px 0 #0a0a0a;
+    color: #c9a227;
+    font-family: var(--font-heading);
+    font-size: 1.7em;
+    letter-spacing: 0.35em;
+    text-align: center;
+    text-indent: 0.35em;
+}
+
+/* ---------- chat panel ---------- */
+
+.chatbot-container {
+    height: 540px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
     background: var(--card);
     border: 1px solid #292929;
-    overflow: hidden;
 }
 
 .chatbot-header {
-    min-height: 65px;
-    padding: 0 22px;
+    min-height: 60px;
+    padding: 0 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1573,92 +1919,141 @@ body.light-mode .nutrition-note {
 }
 
 .chatbot-header strong {
-    font-size: 13px;
-    letter-spacing: 0.5px;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 15px;
+    letter-spacing: 1.5px;
 }
 
 .chatbot-status {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+    width: 9px;
+    height: 9px;
     background: #39b54a;
-    box-shadow: 0 0 10px rgba(57, 181, 74, 0.7);
+    border-radius: 50%;
 }
 
 .chatbot-reset {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
+    padding: 7px 14px;
+    background: linear-gradient(#3c3c3c, #2c2c2c);
+    border: 1px solid #000000;
+    border-radius: 4px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 2px 0 #090909;
+    color: #eeeeee;
     cursor: pointer;
     font-size: 10px;
-    text-transform: uppercase;
+    font-weight: 800;
     letter-spacing: 1px;
-    transition: color 0.2s ease;
+    text-transform: uppercase;
 }
 
 .chatbot-reset:hover {
-    color: var(--gold-light);
+    background: linear-gradient(#484848, #343434);
+}
+
+.chatbot-reset:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 #090909;
 }
 
 .chatbot-messages {
-    min-height: 280px;
-    max-height: 420px;
-    padding: 25px;
+    flex: 1;
+    min-height: 0;
+    padding: 22px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
 .chatbot-message {
-    max-width: 80%;
-    padding: 13px 16px;
-    font-size: 12px;
+    max-width: 82%;
+    padding: 12px 15px;
+    font-size: 13px;
     line-height: 1.7;
+    animation: chatIn 0.2s ease;
+}
+
+@keyframes chatIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .chatbot-message.bot {
     align-self: flex-start;
-    background: #151515;
-    border-left: 2px solid var(--gold);
-    color: #ddd;
+    background: #101010;
+    border-left: 3px solid var(--gold);
+    color: #dddddd;
 }
 
 .chatbot-message.user {
     align-self: flex-end;
     background: var(--gold);
-    color: #111;
+    color: #111111;
+}
+
+.chatbot-message.typing {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 16px 18px;
+}
+
+.chatbot-message.typing i {
+    width: 7px;
+    height: 7px;
+    background: #8a8a8a;
+    border-radius: 50%;
+    animation: typingDot 1s ease-in-out infinite;
+}
+
+.chatbot-message.typing i:nth-child(2) { animation-delay: 0.15s; }
+.chatbot-message.typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typingDot {
+    0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+    40%           { opacity: 1;   transform: translateY(-3px); }
 }
 
 .chatbot-options {
-    padding: 18px 22px 22px;
-    border-top: 1px solid #292929;
+    max-height: 200px;
+    min-height: 74px;
+    padding: 16px 20px 20px;
+    overflow-y: auto;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 9px;
+    border-top: 1px solid #292929;
 }
 
 .chatbot-option {
-    padding: 11px 16px;
-    border: none;
-    background: #1f1f1f;
-    color: var(--white);
+    padding: 10px 16px;
+    background: linear-gradient(#3c3c3c, #2c2c2c);
+    border: 1px solid #000000;
+    border-radius: 5px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 3px 0 #090909;
+    color: #f1f1f1;
     cursor: pointer;
     font-family: 'Inter', sans-serif;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: all 0.2s ease;
+    text-align: center;
+    transition: background 0.12s ease;
 }
 
 .chatbot-option:hover {
-    background: var(--gold);
-    color: #111;
-    transform: translateY(-2px);
+    background: linear-gradient(#4a4a4a, #363636);
 }
 
-/* ==================== CHATBOT LIGHT MODE ==================== */
+.chatbot-option:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 #090909;
+}
+
+/* ---------- chat panel: light mode ---------- */
 
 body.light-mode .chatbot-container {
     background: var(--card);
@@ -1672,49 +2067,91 @@ body.light-mode .chatbot-header {
 }
 
 body.light-mode .chatbot-message.bot {
-    border: none;
     background: #f1eee6;
+    border-left-color: var(--gold);
     color: #222222;
 }
 
+body.light-mode .chatbot-message.typing i {
+    background: #9a9684;
+}
+
 body.light-mode .chatbot-options {
-    border: none;
+    border-top: 1px solid #ebe7dc;
 }
 
-body.light-mode .chatbot-option {
-    background: #ebe7dc;
+body.light-mode .chatbot-option,
+body.light-mode .chatbot-reset {
+    background: linear-gradient(#f6f3ea, #e2ddcf);
+    border-color: #a89f86;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 3px 0 #b3ab94;
     color: #111111;
 }
 
-body.light-mode .chatbot-option:hover {
-    background: var(--gold);
-    color: #111111;
+body.light-mode .chatbot-option:hover,
+body.light-mode .chatbot-reset:hover {
+    background: linear-gradient(#fbf9f3, #ebe7da);
 }
 
+body.light-mode .chatbot-option:active,
+body.light-mode .chatbot-reset:active {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 0 #b3ab94;
+}
 
+/* ==================== NUTRITION + CHATBOT RESPONSIVE ==================== */
 
-/* ==================== CHATBOT MOBILE ==================== */
+@media (max-width: 900px) {
+
+    .calc-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .calculator {
+        order: -1;
+    }
+
+    .chat-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .robot {
+        font-size: 8px;
+    }
+
+    .chatbot-container {
+        height: 520px;
+    }
+}
 
 @media (max-width: 560px) {
 
+    .calculator {
+        padding: 18px 16px 20px;
+    }
+
+    .calc-display-main {
+        font-size: 38px;
+    }
+
     .chatbot-messages {
-        min-height: 250px;
-        padding: 18px;
+        padding: 16px;
     }
 
     .chatbot-message {
-        max-width: 90%;
+        max-width: 92%;
     }
 
     .chatbot-options {
-        padding: 15px;
+        padding: 14px;
     }
 
     .chatbot-option {
         width: 100%;
-        text-align: center;
     }
-
 }
 
 /* ==================== LOGO ==================== */
@@ -1888,7 +2325,18 @@ body.light-mode .success-notification b {
 .event-date .day,
 .event-info h3,
 .news-content h3,
-.cta-content h2,
-.nutrition-result-card strong {
+.cta-content h2 {
     font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .robot.is-speaking .robot-mouth i {
+        animation: none;
+        height: 1.4em;
+    }
+
+    .chatbot-message,
+    .chatbot-message.typing i {
+        animation: none;
+    }
 }

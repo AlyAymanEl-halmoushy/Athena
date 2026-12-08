@@ -250,82 +250,123 @@
         </p>
       </div>
 
-      <div class="nutrition-grid">
-        <div class="nutrition-form reveal">
-          <div class="nutrition-input-group">
-            <label for="nutritionAge">Age</label>
-            <input type="number" id="nutritionAge" min="1" max="120" placeholder="Enter your age" />
+      <div class="calc-layout">
+
+        <div class="calc-guide reveal">
+          <h3 class="calc-guide-title">How it works</h3>
+
+          <ol class="calc-steps">
+            <li>
+              <b>1</b>
+              <span>Press <strong>AGE</strong>, <strong>HEIGHT</strong> or <strong>WEIGHT</strong>, then type the number on the keypad.</span>
+            </li>
+            <li>
+              <b>2</b>
+              <span>Choose <strong>MALE</strong> or <strong>FEMALE</strong>, then your activity level.</span>
+            </li>
+            <li>
+              <b>3</b>
+              <span>Press <strong>=</strong> to see your daily calories.</span>
+            </li>
+          </ol>
+
+          <p class="calc-formula">
+            Uses the Mifflin-St Jeor formula for resting energy (BMR),
+            multiplied by your activity level.
+          </p>
+
+          <div class="nutrition-note">
+            <strong>NOTE</strong>
+            <p>
+              These numbers are estimates for educational purposes and can vary
+              between individuals.
+            </p>
           </div>
-
-          <div class="nutrition-input-group">
-            <label for="nutritionHeight">Height (cm)</label>
-            <input type="number" id="nutritionHeight" min="50" max="250" placeholder="Enter your height" />
-          </div>
-
-          <div class="nutrition-input-group">
-            <label for="nutritionWeight">Weight (kg)</label>
-            <input type="number" id="nutritionWeight" min="10" max="300" placeholder="Enter your weight" />
-          </div>
-
-          <div class="nutrition-input-group">
-            <label for="nutritionGender">Gender</label>
-            <select id="nutritionGender">
-              <option value="">Select gender</option>
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-            </select>
-          </div>
-
-          <div class="nutrition-input-group">
-            <label for="nutritionActivity">Activity Level</label>
-            <select id="nutritionActivity">
-              <option value="">Select activity level</option>
-              <option value="1.2">Sedentary</option>
-              <option value="1.375">Lightly Active</option>
-              <option value="1.55">Moderately Active</option>
-              <option value="1.725">Very Active</option>
-              <option value="1.9">Extremely Active</option>
-            </select>
-          </div>
-
-          <button class="btn btn-primary nutrition-calculate" id="nutritionCalculate" type="button">
-            Calculate
-          </button>
-
-          <p class="nutrition-error" id="nutritionError"></p>
         </div>
 
-        <div class="nutrition-results reveal">
-          <div class="nutrition-result-card">
-            <span class="nutrition-result-icon">🔥</span>
-            <span class="nutrition-result-label">BMR</span>
-            <strong id="nutritionBmr">—</strong>
-            <small>Calories / day at rest</small>
+        <div class="calculator reveal" id="calculator" tabindex="0" aria-label="Calorie calculator. Use the keys or your keyboard.">
+
+          <div class="calc-brand">
+            <span class="calc-brand-name">ATHENA</span>
+            <span class="calc-brand-model">NUTRI-CALC</span>
           </div>
 
-          <div class="nutrition-result-card featured">
-            <span class="nutrition-result-icon">⚡</span>
-            <span class="nutrition-result-label">DAILY NEED</span>
-            <strong id="nutritionTdee">—</strong>
-            <small>Estimated calories / day</small>
+          <div class="calc-display" aria-live="polite">
+            <div class="calc-display-top">
+              <span id="calcLabel">AGE</span>
+              <span id="calcUnit">YEARS</span>
+            </div>
+            <div class="calc-display-main" id="calcMain">0</div>
+            <div class="calc-display-sub" id="calcSub">Type your age</div>
           </div>
 
-          <div class="nutrition-result-card">
-            <span class="nutrition-result-icon">🏃</span>
-            <span class="nutrition-result-label">ACTIVITY</span>
-            <strong id="nutritionActivityResult">—</strong>
-            <small>Activity multiplier</small>
+          <div class="calc-memory">
+            <div class="calc-memory-cell">
+              <span>BMR</span>
+              <strong id="nutritionBmr">—</strong>
+            </div>
+            <div class="calc-memory-cell">
+              <span>ACTIVITY</span>
+              <strong id="nutritionActivityResult">—</strong>
+            </div>
+            <div class="calc-memory-cell calc-memory-main">
+              <span>KCAL / DAY</span>
+              <strong id="nutritionTdee">—</strong>
+            </div>
           </div>
+
+          <div class="calc-row calc-row-3">
+            <button type="button" class="ckey ckey-field is-on" data-field="age">
+              <span class="ckey-name">AGE</span>
+              <span class="ckey-value" id="calcAgeVal">—</span>
+            </button>
+            <button type="button" class="ckey ckey-field" data-field="height">
+              <span class="ckey-name">HEIGHT</span>
+              <span class="ckey-value" id="calcHeightVal">—</span>
+            </button>
+            <button type="button" class="ckey ckey-field" data-field="weight">
+              <span class="ckey-name">WEIGHT</span>
+              <span class="ckey-value" id="calcWeightVal">—</span>
+            </button>
+          </div>
+
+          <div class="calc-row calc-row-2">
+            <button type="button" class="ckey ckey-small" data-gender="male">MALE</button>
+            <button type="button" class="ckey ckey-small" data-gender="female">FEMALE</button>
+          </div>
+
+          <div class="calc-caption">ACTIVITY LEVEL</div>
+          <div class="calc-row calc-row-5">
+            <button type="button" class="ckey ckey-small" data-activity="1.2" data-name="Sedentary" title="Sedentary: little or no exercise">SED</button>
+            <button type="button" class="ckey ckey-small" data-activity="1.375" data-name="Lightly Active" title="Lightly active: exercise 1-3 days a week">LIGHT</button>
+            <button type="button" class="ckey ckey-small" data-activity="1.55" data-name="Moderately Active" title="Moderately active: exercise 3-5 days a week">MOD</button>
+            <button type="button" class="ckey ckey-small" data-activity="1.725" data-name="Very Active" title="Very active: hard exercise 6-7 days a week">HIGH</button>
+            <button type="button" class="ckey ckey-small" data-activity="1.9" data-name="Extremely Active" title="Extremely active: very hard exercise or a physical job">MAX</button>
+          </div>
+
+          <div class="calc-pad">
+            <button type="button" class="ckey" data-key="7">7</button>
+            <button type="button" class="ckey" data-key="8">8</button>
+            <button type="button" class="ckey" data-key="9">9</button>
+            <button type="button" class="ckey ckey-clear" data-key="clear" aria-label="Clear all">AC</button>
+
+            <button type="button" class="ckey" data-key="4">4</button>
+            <button type="button" class="ckey" data-key="5">5</button>
+            <button type="button" class="ckey" data-key="6">6</button>
+            <button type="button" class="ckey ckey-back" data-key="back" aria-label="Delete last digit">&#9003;</button>
+
+            <button type="button" class="ckey" data-key="1">1</button>
+            <button type="button" class="ckey" data-key="2">2</button>
+            <button type="button" class="ckey" data-key="3">3</button>
+            <button type="button" class="ckey ckey-equals" data-key="equals" aria-label="Calculate">=</button>
+
+            <button type="button" class="ckey ckey-zero" data-key="0">0</button>
+            <button type="button" class="ckey" data-key=".">.</button>
+          </div>
+
         </div>
       </div>
 
-      <div class="nutrition-note reveal">
-        <span>⚠️</span>
-        <p>
-          These numbers are estimates for educational purposes and can vary
-          between individuals.
-        </p>
-      </div>
     </div>
   </section>
 
@@ -430,21 +471,61 @@
         </p>
       </div>
 
-      <div class="chatbot-container reveal">
-        <div class="chatbot-header">
-          <div>
-            <span class="chatbot-status"></span>
-            <strong>ATHENA Assistant</strong>
-          </div>
+      <div class="chat-layout reveal">
 
-          <button id="chatbotReset" class="chatbot-reset" type="button">
-            Reset
-          </button>
+        <div class="robot-wrap">
+          <div class="robot" id="robot" aria-hidden="true">
+            <span class="robot-antenna"></span>
+
+            <div class="robot-head" id="robotHead">
+              <span class="robot-ear robot-ear-left"></span>
+              <span class="robot-ear robot-ear-right"></span>
+
+              <span class="robot-bolt robot-bolt-1"></span>
+              <span class="robot-bolt robot-bolt-2"></span>
+              <span class="robot-bolt robot-bolt-3"></span>
+              <span class="robot-bolt robot-bolt-4"></span>
+
+              <div class="robot-face">
+                <div class="robot-eyes">
+                  <div class="robot-eye">
+                    <span class="robot-iris"><span class="robot-pupil"></span></span>
+                    <span class="robot-lid"></span>
+                  </div>
+                  <div class="robot-eye">
+                    <span class="robot-iris"><span class="robot-pupil"></span></span>
+                    <span class="robot-lid"></span>
+                  </div>
+                </div>
+
+                <div class="robot-mouth">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+            </div>
+
+            <span class="robot-neck"></span>
+            <div class="robot-plate">ATHENA</div>
+          </div>
         </div>
 
-        <div class="chatbot-messages" id="chatbotMessages"></div>
+        <div class="chatbot-container">
+          <div class="chatbot-header">
+            <div>
+              <span class="chatbot-status"></span>
+              <strong>ATHENA Assistant</strong>
+            </div>
 
-        <div class="chatbot-options" id="chatbotOptions"></div>
+            <button id="chatbotReset" class="chatbot-reset" type="button">
+              Reset
+            </button>
+          </div>
+
+          <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite"></div>
+
+          <div class="chatbot-options" id="chatbotOptions"></div>
+        </div>
+
       </div>
     </div>
   </section>

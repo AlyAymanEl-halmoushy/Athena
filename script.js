@@ -409,51 +409,256 @@ document.addEventListener("DOMContentLoaded", () => {
     // NUTRITION CALCULATOR
     // =========================
 
-    const nutritionCalculate = document.getElementById("nutritionCalculate");
-    const nutritionAge = document.getElementById("nutritionAge");
-    const nutritionHeight = document.getElementById("nutritionHeight");
-    const nutritionWeight = document.getElementById("nutritionWeight");
-    const nutritionGender = document.getElementById("nutritionGender");
-    const nutritionActivity = document.getElementById("nutritionActivity");
-    const nutritionBmr = document.getElementById("nutritionBmr");
-    const nutritionTdee = document.getElementById("nutritionTdee");
-    const nutritionActivityResult = document.getElementById("nutritionActivityResult");
-    const nutritionError = document.getElementById("nutritionError");
+    const calculator = document.getElementById("calculator");
 
-    if (nutritionCalculate) {
+    if (calculator) {
 
-        nutritionCalculate.addEventListener("click", () => {
+        const FIELDS = {
+            age:    { label: "AGE",    unit: "YEARS", decimals: 0, intDigits: 3, min: 1,  max: 120, hint: "Type your age" },
+            height: { label: "HEIGHT", unit: "CM",    decimals: 1, intDigits: 3, min: 50, max: 250, hint: "Type your height in cm" },
+            weight: { label: "WEIGHT", unit: "KG",    decimals: 1, intDigits: 3, min: 10, max: 300, hint: "Type your weight in kg" }
+        };
 
-            const age = Number(nutritionAge.value);
-            const height = Number(nutritionHeight.value);
-            const weight = Number(nutritionWeight.value);
-            const gender = nutritionGender.value;
-            const activity = Number(nutritionActivity.value);
+        const state = {
+            values: { age: "", height: "", weight: "" },
+            gender: null,
+            activity: null,
+            activityName: "",
+            active: "age",
+            showing: "entry",
+            message: "",
+            isError: false,
+            result: null
+        };
 
-            if (!age || !height || !weight || !gender || !activity) {
-                nutritionError.textContent = "Please complete all fields.";
+        const calcLabel = document.getElementById("calcLabel");
+        const calcUnit = document.getElementById("calcUnit");
+        const calcMain = document.getElementById("calcMain");
+        const calcSub = document.getElementById("calcSub");
+
+        const valueEls = {
+            age: document.getElementById("calcAgeVal"),
+            height: document.getElementById("calcHeightVal"),
+            weight: document.getElementById("calcWeightVal")
+        };
+
+        const nutritionBmr = document.getElementById("nutritionBmr");
+        const nutritionTdee = document.getElementById("nutritionTdee");
+        const nutritionActivityResult = document.getElementById("nutritionActivityResult");
+
+        const fieldKeys = calculator.querySelectorAll("[data-field]");
+        const genderKeys = calculator.querySelectorAll("[data-gender]");
+        const activityKeys = calculator.querySelectorAll("[data-activity]");
+
+        function render() {
+
+            if (state.showing === "result" && state.result) {
+                calcLabel.textContent = "DAILY NEED";
+                calcUnit.textContent = "KCAL / DAY";
+                calcMain.textContent = state.result.tdee.toLocaleString("en-US");
+            } else {
+                const field = FIELDS[state.active];
+                calcLabel.textContent = field.label;
+                calcUnit.textContent = field.unit;
+                calcMain.textContent = state.values[state.active] || "0";
+            }
+
+            calcSub.textContent = state.message || (state.showing === "entry" ? FIELDS[state.active].hint : "");
+            calcSub.classList.toggle("is-error", state.isError);
+
+            Object.keys(valueEls).forEach(key => {
+                valueEls[key].textContent = state.values[key] || "—";
+            });
+
+            fieldKeys.forEach(btn => btn.classList.toggle("is-on", btn.dataset.field === state.active));
+            genderKeys.forEach(btn => btn.classList.toggle("is-on", btn.dataset.gender === state.gender));
+            activityKeys.forEach(btn => btn.classList.toggle("is-on", Number(btn.dataset.activity) === state.activity));
+        }
+
+        function flash(buttons) {
+            buttons.forEach(btn => btn.classList.add("is-missing"));
+            setTimeout(() => buttons.forEach(btn => btn.classList.remove("is-missing")), 1200);
+        }
+
+        function fail(message, buttons) {
+            state.message = message;
+            state.isError = true;
+            state.showing = "entry";
+            flash(buttons);
+        }
+
+        function addDigit(digit) {
+
+            const field = FIELDS[state.active];
+            let text = state.values[state.active];
+
+            if (text.includes(".")) {
+                if (text.split(".")[1].length >= field.decimals) return;
+                text += digit;
+            } else if (text === "0") {
+                text = digit;
+            } else {
+                if (text.length >= field.intDigits) return;
+                text += digit;
+            }
+
+            state.values[state.active] = text;
+        }
+
+        function addDot() {
+
+            const field = FIELDS[state.active];
+            const text = state.values[state.active];
+
+            if (field.decimals === 0) {
+                state.message = "Whole numbers only";
                 return;
             }
 
-            if (
-                age < 1 || age > 120 ||
-                height < 50 || height > 250 ||
-                weight < 10 || weight > 300
-            ) {
-                nutritionError.textContent = "Please enter valid values.";
+            if (text.includes(".")) return;
+
+            state.values[state.active] = text === "" ? "0." : text + ".";
+        }
+
+        function compute() {
+
+            const keyFor = name => Array.from(fieldKeys).filter(btn => btn.dataset.field === name);
+
+            for (const name of ["age", "height", "weight"]) {
+                if (state.values[name] === "") {
+                    fail("Enter your " + FIELDS[name].label.toLowerCase() + " first", keyFor(name));
+                    return;
+                }
+            }
+
+            for (const name of ["age", "height", "weight"]) {
+                const value = Number(state.values[name]);
+                const field = FIELDS[name];
+                if (!(value >= field.min && value <= field.max)) {
+                    fail(field.label + " must be " + field.min + " to " + field.max, keyFor(name));
+                    return;
+                }
+            }
+
+            if (!state.gender) {
+                fail("Choose male or female", Array.from(genderKeys));
                 return;
             }
+
+            if (!state.activity) {
+                fail("Choose an activity level", Array.from(activityKeys));
+                return;
+            }
+
+            const age = Number(state.values.age);
+            const height = Number(state.values.height);
+            const weight = Number(state.values.weight);
 
             const base = (10 * weight) + (6.25 * height) - (5 * age);
-            const bmr = gender === "male" ? base + 5 : base - 161;
-            const tdee = bmr * activity;
+            const bmr = Math.round(state.gender === "male" ? base + 5 : base - 161);
+            const tdee = Math.round((state.gender === "male" ? base + 5 : base - 161) * state.activity);
 
-            nutritionBmr.textContent = Math.round(bmr).toLocaleString();
-            nutritionTdee.textContent = Math.round(tdee).toLocaleString();
-            nutritionActivityResult.textContent = activity.toFixed(3);
+            state.result = { bmr: bmr, tdee: tdee };
+            state.showing = "result";
+            state.message = "BMR " + bmr.toLocaleString("en-US") + "  ·  " + state.activityName;
 
-            nutritionError.textContent = "";
+            nutritionBmr.textContent = bmr.toLocaleString("en-US");
+            nutritionTdee.textContent = tdee.toLocaleString("en-US");
+            nutritionActivityResult.textContent = "×" + state.activity;
+        }
+
+        function clearAll() {
+            state.values = { age: "", height: "", weight: "" };
+            state.gender = null;
+            state.activity = null;
+            state.activityName = "";
+            state.active = "age";
+            state.showing = "entry";
+            state.result = null;
+
+            nutritionBmr.textContent = "—";
+            nutritionTdee.textContent = "—";
+            nutritionActivityResult.textContent = "—";
+        }
+
+        function press(key) {
+
+            state.message = "";
+            state.isError = false;
+
+            if (state.showing === "result" && key !== "equals") {
+                state.showing = "entry";
+            }
+
+            if (/^\d$/.test(key)) {
+                addDigit(key);
+            } else if (key === ".") {
+                addDot();
+            } else if (key === "back") {
+                state.values[state.active] = state.values[state.active].slice(0, -1);
+            } else if (key === "clear") {
+                clearAll();
+            } else if (key === "equals") {
+                compute();
+            }
+
+            render();
+        }
+
+        calculator.addEventListener("click", event => {
+
+            const button = event.target.closest("button");
+            if (!button || !calculator.contains(button)) return;
+
+            if (button.dataset.key) {
+                press(button.dataset.key);
+                return;
+            }
+
+            state.message = "";
+            state.isError = false;
+            state.showing = "entry";
+
+            if (button.dataset.field) {
+                state.active = button.dataset.field;
+            } else if (button.dataset.gender) {
+                state.gender = button.dataset.gender;
+                state.message = state.gender === "male" ? "Male selected" : "Female selected";
+            } else if (button.dataset.activity) {
+                state.activity = Number(button.dataset.activity);
+                state.activityName = button.dataset.name + " (×" + state.activity + ")";
+                state.message = state.activityName;
+            }
+
+            render();
         });
+
+        // keyboard: digits, ".", Backspace, Escape (clear) and Enter or "=" (calculate)
+        calculator.addEventListener("keydown", event => {
+
+            if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+            let key = null;
+
+            if (/^\d$/.test(event.key)) key = event.key;
+            else if (event.key === "." || event.key === ",") key = ".";
+            else if (event.key === "Backspace") key = "back";
+            else if (event.key === "Escape") key = "clear";
+            else if (event.key === "=" || (event.key === "Enter" && event.target === calculator)) key = "equals";
+
+            if (key === null) return;
+
+            event.preventDefault();
+            press(key);
+
+            const button = calculator.querySelector('[data-key="' + key + '"]');
+            if (button) {
+                button.classList.add("is-pressed");
+                setTimeout(() => button.classList.remove("is-pressed"), 120);
+            }
+        });
+
+        render();
     }
 
 
@@ -658,21 +863,66 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
 
+    const robotEl = document.getElementById("robot");
+
+    const chatbotReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // every message/option set goes through a queue so the bot "types" one reply at a time
+    let chatbotToken = 0;
+    let chatbotChain = Promise.resolve();
+
+    const chatbotWait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+    function chatbotQueue(task) {
+        const token = chatbotToken;
+        chatbotChain = chatbotChain.then(() => (token === chatbotToken ? task(token) : null));
+    }
+
+    function robotSpeaking(on) {
+        if (robotEl) robotEl.classList.toggle("is-speaking", on);
+    }
+
+    function chatbotScroll() {
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+
     function chatbotAddMessage(text, type = "bot") {
 
         if (!chatbotMessages) return;
 
-        const message = document.createElement("div");
-        message.className = `chatbot-message ${type}`;
-        message.textContent = text;
+        chatbotQueue(async token => {
 
-        // Arabic text should read right-to-left
-        if (/[\u0600-\u06FF]/.test(text)) {
-            message.dir = "rtl";
-        }
+            if (type === "bot") {
 
-        chatbotMessages.appendChild(message);
-        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                const typing = document.createElement("div");
+                typing.className = "chatbot-message bot typing";
+                typing.innerHTML = "<i></i><i></i><i></i>";
+                chatbotMessages.appendChild(typing);
+                chatbotScroll();
+
+                robotSpeaking(true);
+
+                await chatbotWait(chatbotReducedMotion ? 0 : Math.min(900, 350 + text.length * 8));
+
+                if (token !== chatbotToken) return;
+
+                typing.remove();
+            }
+
+            const message = document.createElement("div");
+            message.className = `chatbot-message ${type}`;
+            message.textContent = text;
+
+            // Arabic text should read right-to-left
+            if (/[\u0600-\u06FF]/.test(text)) {
+                message.dir = "rtl";
+            }
+
+            chatbotMessages.appendChild(message);
+            chatbotScroll();
+        });
     }
 
 
@@ -680,18 +930,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!chatbotOptions) return;
 
-        chatbotOptions.innerHTML = "";
+        chatbotQueue(() => {
 
-        options.forEach(option => {
+            chatbotOptions.innerHTML = "";
 
-            const button = document.createElement("button");
-            button.className = "chatbot-option";
-            button.type = "button";
-            button.textContent = option.text;
+            options.forEach(option => {
 
-            button.addEventListener("click", () => chatbotHandleOption(option));
+                const button = document.createElement("button");
+                button.className = "chatbot-option";
+                button.type = "button";
+                button.textContent = option.text;
 
-            chatbotOptions.appendChild(button);
+                button.addEventListener("click", () => chatbotHandleOption(option));
+
+                chatbotOptions.appendChild(button);
+            });
+
+            robotSpeaking(false);
         });
     }
 
@@ -702,8 +957,14 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        // cancel anything still being "typed"
+        chatbotToken += 1;
+        chatbotChain = Promise.resolve();
+
         chatbotMessages.innerHTML = "";
+        chatbotOptions.innerHTML = "";
         chatbotLanguage = null;
+        robotSpeaking(false);
 
         chatbotAddMessage("Welcome to ATHENA Assistant / أهلاً بك في مساعد ATHENA");
         chatbotAddMessage("Choose your language / اختار اللغة", "bot");
@@ -713,6 +974,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     function chatbotHandleOption(option) {
+
+        // remove the buttons right away so they cannot be clicked twice
+        if (chatbotOptions) chatbotOptions.innerHTML = "";
 
         if (option.action === "language") {
 
@@ -776,6 +1040,105 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     chatbotStart();
+
+    // =========================
+    // ROBOT: eyes follow the pointer
+    // =========================
+
+    if (robotEl) {
+
+        const head = document.getElementById("robotHead");
+
+        const eyes = Array.from(robotEl.querySelectorAll(".robot-eye")).map(eye => ({
+            eye: eye,
+            iris: eye.querySelector(".robot-iris"),
+            x: 0,
+            y: 0
+        }));
+
+        const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+        let tilt = 0;
+        let visible = false;
+        let running = false;
+
+        const follow = event => {
+            pointer.x = event.clientX;
+            pointer.y = event.clientY;
+        };
+
+        window.addEventListener("pointermove", follow, { passive: true });
+        window.addEventListener("pointerdown", follow, { passive: true });
+
+        function frame() {
+
+            if (!visible) {
+                running = false;
+                return;
+            }
+
+            const ease = chatbotReducedMotion ? 1 : 0.22;
+
+            eyes.forEach(item => {
+
+                const rect = item.eye.getBoundingClientRect();
+                const dx = pointer.x - (rect.left + rect.width / 2);
+                const dy = pointer.y - (rect.top + rect.height / 2);
+                const distance = Math.hypot(dx, dy) || 1;
+
+                // how far the iris can travel inside the eye, and how far away the pointer must be to reach it
+                const room = (item.eye.clientWidth - item.iris.offsetWidth) / 2 - 1;
+                const reach = Math.min(1, distance / 160);
+
+                item.x += (dx / distance * room * reach - item.x) * ease;
+                item.y += (dy / distance * room * reach - item.y) * ease;
+
+                item.iris.style.transform =
+                    "translate(" + item.x.toFixed(2) + "px, " + item.y.toFixed(2) + "px)";
+            });
+
+            // the head leans a little toward the pointer
+            const headRect = head.getBoundingClientRect();
+            const side = (pointer.x - (headRect.left + headRect.width / 2)) / (window.innerWidth / 2);
+            const wanted = chatbotReducedMotion ? 0 : Math.max(-1, Math.min(1, side)) * 4;
+
+            tilt += (wanted - tilt) * 0.12;
+            head.style.transform = "rotate(" + tilt.toFixed(2) + "deg)";
+
+            requestAnimationFrame(frame);
+        }
+
+        function start() {
+            if (!running) {
+                running = true;
+                requestAnimationFrame(frame);
+            }
+        }
+
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(entries => {
+                visible = entries[0].isIntersecting;
+                if (visible) start();
+            }).observe(robotEl);
+        } else {
+            visible = true;
+            start();
+        }
+
+        // blink now and then
+        function blinkLater() {
+            setTimeout(() => {
+                robotEl.classList.add("is-blinking");
+                setTimeout(() => {
+                    robotEl.classList.remove("is-blinking");
+                    blinkLater();
+                }, 130);
+            }, 2500 + Math.random() * 3500);
+        }
+
+        if (!chatbotReducedMotion) blinkLater();
+    }
+
 
 
     // =========================
