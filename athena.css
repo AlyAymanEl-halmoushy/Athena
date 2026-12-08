@@ -1,0 +1,86 @@
+/* Athena shared look: no lines, new theme switch, loader, scroll fade.
+   Load this AFTER the page's own stylesheet. */
+
+/* ---------- 1. no lines around anything (the robot drawing is left alone) ---------- */
+*:not([class*="robot"]):not([class*="robot"] *),
+*:not([class*="robot"])::before,
+*:not([class*="robot"])::after {
+    border-width: 0 !important;
+    outline: none !important;
+}
+.tag-line, .card-hover-line, .nav-link::after, .discipline-card::after,
+.section-dark::before, .cta-section::before, .sport-section::after,
+.section-tag::before, .join-card::before, .signin-card::before,
+.sport-info-card::before, .gold-circle, .divider::before, .divider::after,
+.join-footer-text .line, .title-line, .input-line,
+.card-glow { display: none !important; }
+.navbar a::after { display: none !important; }
+#navbar, .navbar, .join-card, .signin-card { box-shadow: none !important; }
+.calculator button, .chatbot-option, .chatbot-reset { box-shadow: 0 4px 10px rgba(0,0,0,.25) !important; }
+.success-notification { box-shadow: 0 15px 40px rgba(0,0,0,.35) !important; }
+
+/* inputs stay visible without a border */
+input:not([type="checkbox"]):not([type="radio"]) { background-color: rgba(128,128,128,.16) !important; }
+input:not([type="checkbox"]):not([type="radio"]):focus { background-color: rgba(201,162,39,.2) !important; box-shadow: none !important; }
+/* keyboard users still see where they are */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { filter: brightness(1.35); text-decoration: underline; }
+
+/* ---------- 2. theme switch ---------- */
+#themeToggle {
+    position: relative; flex: 0 0 auto;
+    width: 62px !important; height: 32px !important; padding: 0 !important;
+    border: 0 !important; border-radius: 999px !important;
+    background: linear-gradient(135deg, #0f1730, #2a3a6b) !important;
+    font-size: 0 !important; cursor: pointer; overflow: hidden;
+    transform: none !important; transition: background .35s;
+}
+#themeToggle > * { display: none; }
+#themeToggle::before {           /* knob */
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 26px; height: 26px; border-radius: 50%; background: #f4f1e6;
+    box-shadow: 0 2px 6px rgba(0,0,0,.35);
+    transition: transform .35s cubic-bezier(.5,1.6,.4,1), background .35s;
+}
+#themeToggle::after {            /* icon inside the knob */
+    content: ""; position: absolute; top: 8px; left: 8px; width: 16px; height: 16px;
+    background: #1d2850;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 14.5A9.5 9.5 0 0 1 9.500 3a9.5 9.5 0 1 0 11.500 11.500z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 14.5A9.5 9.5 0 0 1 9.500 3a9.5 9.5 0 1 0 11.500 11.500z'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform .35s cubic-bezier(.5,1.6,.4,1);
+}
+body.light-mode #themeToggle, body.light #themeToggle { background: linear-gradient(135deg, #f3d77a, #c9a227) !important; }
+body.light-mode #themeToggle::before, body.light #themeToggle::before { transform: translateX(30px); background: #fff; }
+body.light-mode #themeToggle::after, body.light #themeToggle::after {
+    transform: translateX(30px); background: #b8860b;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cg stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8'/%3E%3C/g%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cg stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- 3. loader: Athena's owl ---------- */
+#athenaLoader {
+    position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 18px; background: #0a0a0a;
+    transition: opacity .5s, visibility .5s;
+}
+#athenaLoader.done { opacity: 0; visibility: hidden; }
+#athenaLoader svg { width: 110px; animation: owlFloat 1.4s ease-in-out infinite; }
+#athenaLoader .owl-eyes { transform-origin: 100px 85px; animation: owlBlink 1.4s infinite; }
+#athenaLoader span { color: #c9a227; font: 600 14px Inter, sans-serif; letter-spacing: 8px; text-indent: 8px; }
+@keyframes owlFloat { 50% { transform: translateY(-8px); } }
+@keyframes owlBlink { 0%, 86%, 100% { transform: scaleY(1); } 92% { transform: scaleY(.1); } }
+/* same owl while signing in */
+.signin-button.loading::after {
+    width: 26px !important; height: 26px !important; border: 0 !important; border-radius: 0 !important;
+    background: #0a0a0a !important;
+    -webkit-mask: url("images/athena-owl.svg") center / contain no-repeat;
+    mask: url("images/athena-owl.svg") center / contain no-repeat;
+    animation: owlPulse 1s ease-in-out infinite !important;
+}
+@keyframes owlPulse { 50% { opacity: .35; } }
+
+/* ---------- 4. fade while scrolling ---------- */
+.fx { opacity: 0; transform: translateY(45px); transition: opacity .8s ease, transform .8s ease; }
+.fx.fx-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .fx { opacity: 1; transform: none; transition: none; }
+    #athenaLoader svg, #athenaLoader .owl-eyes { animation: none; }
+}
