@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================
 
     const images = {
+        hero: "https://images.pexels.com/photos/4761799/pexels-photo-4761799.jpeg?auto=compress&cs=tinysrgb&w=1800",
 
         Boxing: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNy8XFoCnVuz-2F1tVwvueoy31E-FSPy-aQRAfyctTyQ&s=10",
         boxing: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2Glsu17lw-9SsaUCYixSpMsIwq899ev5Uh6CTy7e869-2PHX6TqJD32k-8zpnVsHBh0vNiVJ403au1xDQ7KuCBtZW4D3dHlpX3yv92szT1O07zW45&s=10&ec=121966380",
@@ -38,6 +39,20 @@ document.addEventListener("DOMContentLoaded", () => {
         karate: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV4zbesxqiXsohcdcwcktT8ApzukrHSPh8OzMMLL_Xog&s=10",
         karate_2: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoEnsTEacErIQ7V1ghEyjNSgMK4sdPtzfISh0RQzrZTw&s=10"
     };
+
+
+    // =========================
+    // HERO BACKGROUND
+    // =========================
+
+    const hero = document.querySelector(".hero-bg");
+
+    if (hero) {
+        hero.style.backgroundImage = `
+            linear-gradient(90deg, rgba(0,0,0,0.90), rgba(0,0,0,0.35)),
+            url("${images.hero}")
+        `;
+    }
 
 
     // =========================
