@@ -232,7 +232,7 @@
             </li>
             <li>
               <b>2</b>
-              <span>Choose <strong>MALE</strong> or <strong>FEMALE</strong>, then your activity level.</span>
+              <span>Choose <strong>&#9794;</strong> or <strong>&#9792;</strong>, then your activity level.</span>
             </li>
             <li>
               <b>3</b>
@@ -268,70 +268,74 @@
             </div>
             <div class="calc-display-main" id="calcMain">0</div>
             <div class="calc-display-sub" id="calcSub">Type your age</div>
-          </div>
 
-          <div class="calc-memory">
-            <div class="calc-memory-cell">
-              <span>BMR</span>
-              <strong id="nutritionBmr">—</strong>
+            <div class="calc-memory">
+              <div class="calc-memory-cell">
+                <span>BMR</span>
+                <strong id="nutritionBmr">—</strong>
+              </div>
+              <div class="calc-memory-cell">
+                <span>ACTIVITY</span>
+                <strong id="nutritionActivityResult">—</strong>
+              </div>
+              <div class="calc-memory-cell calc-memory-main">
+                <span>KCAL / DAY</span>
+                <strong id="nutritionTdee">—</strong>
+              </div>
             </div>
-            <div class="calc-memory-cell">
-              <span>ACTIVITY</span>
-              <strong id="nutritionActivityResult">—</strong>
+          </div>
+
+          <div class="calc-opts">
+            <div class="calc-opt-group">
+              <span class="calc-caption">SEX</span>
+              <div class="calc-opt-keys calc-opt-2">
+                <button type="button" class="ckey ckey-small ckey-sky" data-gender="male" aria-label="Male" title="Male">&#9794;</button>
+                <button type="button" class="ckey ckey-small ckey-rose" data-gender="female" aria-label="Female" title="Female">&#9792;</button>
+              </div>
             </div>
-            <div class="calc-memory-cell calc-memory-main">
-              <span>KCAL / DAY</span>
-              <strong id="nutritionTdee">—</strong>
+            <div class="calc-opt-group">
+              <span class="calc-caption">ACTIVITY LEVEL</span>
+              <div class="calc-opt-keys calc-opt-5">
+                <button type="button" class="ckey ckey-small ckey-sun" data-activity="1.2" data-name="Sedentary" title="Sedentary: little or no exercise">SED</button>
+                <button type="button" class="ckey ckey-small ckey-mint" data-activity="1.375" data-name="Lightly Active" title="Lightly active: exercise 1-3 days a week">LGT</button>
+                <button type="button" class="ckey ckey-small ckey-sky" data-activity="1.55" data-name="Moderately Active" title="Moderately active: exercise 3-5 days a week">MOD</button>
+                <button type="button" class="ckey ckey-small ckey-rose" data-activity="1.725" data-name="Very Active" title="Very active: hard exercise 6-7 days a week">HIGH</button>
+                <button type="button" class="ckey ckey-small ckey-lilac" data-activity="1.9" data-name="Extremely Active" title="Extremely active: very hard exercise or a physical job">MAX</button>
+              </div>
             </div>
-          </div>
-
-          <div class="calc-row calc-row-3">
-            <button type="button" class="ckey ckey-field is-on" data-field="age">
-              <span class="ckey-name">AGE</span>
-              <span class="ckey-value" id="calcAgeVal">—</span>
-            </button>
-            <button type="button" class="ckey ckey-field" data-field="height">
-              <span class="ckey-name">HEIGHT</span>
-              <span class="ckey-value" id="calcHeightVal">—</span>
-            </button>
-            <button type="button" class="ckey ckey-field" data-field="weight">
-              <span class="ckey-name">WEIGHT</span>
-              <span class="ckey-value" id="calcWeightVal">—</span>
-            </button>
-          </div>
-
-          <div class="calc-row calc-row-2">
-            <button type="button" class="ckey ckey-small" data-gender="male">MALE</button>
-            <button type="button" class="ckey ckey-small" data-gender="female">FEMALE</button>
-          </div>
-
-          <div class="calc-caption">ACTIVITY LEVEL</div>
-          <div class="calc-row calc-row-5">
-            <button type="button" class="ckey ckey-small" data-activity="1.2" data-name="Sedentary" title="Sedentary: little or no exercise">SED</button>
-            <button type="button" class="ckey ckey-small" data-activity="1.375" data-name="Lightly Active" title="Lightly active: exercise 1-3 days a week">LIGHT</button>
-            <button type="button" class="ckey ckey-small" data-activity="1.55" data-name="Moderately Active" title="Moderately active: exercise 3-5 days a week">MOD</button>
-            <button type="button" class="ckey ckey-small" data-activity="1.725" data-name="Very Active" title="Very active: hard exercise 6-7 days a week">HIGH</button>
-            <button type="button" class="ckey ckey-small" data-activity="1.9" data-name="Extremely Active" title="Extremely active: very hard exercise or a physical job">MAX</button>
           </div>
 
           <div class="calc-pad">
-            <button type="button" class="ckey" data-key="7">7</button>
-            <button type="button" class="ckey" data-key="8">8</button>
-            <button type="button" class="ckey" data-key="9">9</button>
-            <button type="button" class="ckey ckey-clear" data-key="clear" aria-label="Clear all">AC</button>
+            <button type="button" class="ckey ckey-lilac ckey-field is-on" data-field="age">
+              <span class="ckey-name">AGE</span>
+              <span class="ckey-value" id="calcAgeVal">—</span>
+            </button>
+            <button type="button" class="ckey ckey-lilac ckey-field" data-field="height">
+              <span class="ckey-name">HEIGHT</span>
+              <span class="ckey-value" id="calcHeightVal">—</span>
+            </button>
+            <button type="button" class="ckey ckey-lilac ckey-field" data-field="weight">
+              <span class="ckey-name">WEIGHT</span>
+              <span class="ckey-value" id="calcWeightVal">—</span>
+            </button>
+            <button type="button" class="ckey ckey-rose ckey-clear" data-key="clear" aria-label="Clear all">AC</button>
 
-            <button type="button" class="ckey" data-key="4">4</button>
-            <button type="button" class="ckey" data-key="5">5</button>
-            <button type="button" class="ckey" data-key="6">6</button>
-            <button type="button" class="ckey ckey-back" data-key="back" aria-label="Delete last digit">&#9003;</button>
+            <button type="button" class="ckey ckey-sun" data-key="7">7</button>
+            <button type="button" class="ckey ckey-sun" data-key="8">8</button>
+            <button type="button" class="ckey ckey-sun" data-key="9">9</button>
+            <button type="button" class="ckey ckey-sun ckey-back" data-key="back" aria-label="Delete last digit">&#9003;</button>
 
-            <button type="button" class="ckey" data-key="1">1</button>
-            <button type="button" class="ckey" data-key="2">2</button>
-            <button type="button" class="ckey" data-key="3">3</button>
-            <button type="button" class="ckey ckey-equals" data-key="equals" aria-label="Calculate">=</button>
+            <button type="button" class="ckey ckey-mint" data-key="4">4</button>
+            <button type="button" class="ckey ckey-mint" data-key="5">5</button>
+            <button type="button" class="ckey ckey-mint" data-key="6">6</button>
+            <button type="button" class="ckey ckey-sky ckey-equals" data-key="equals" aria-label="Calculate">=</button>
 
-            <button type="button" class="ckey ckey-zero" data-key="0">0</button>
-            <button type="button" class="ckey" data-key=".">.</button>
+            <button type="button" class="ckey ckey-rose" data-key="1">1</button>
+            <button type="button" class="ckey ckey-rose" data-key="2">2</button>
+            <button type="button" class="ckey ckey-rose" data-key="3">3</button>
+
+            <button type="button" class="ckey ckey-sky ckey-zero" data-key="0">0</button>
+            <button type="button" class="ckey ckey-sky" data-key=".">.</button>
           </div>
 
         </div>
@@ -486,9 +490,18 @@
               <strong>ATHENA Assistant</strong>
             </div>
 
-            <button id="chatbotReset" class="chatbot-reset" type="button">
-              Reset
-            </button>
+            <div>
+              <button id="chatbotVoice" class="chatbot-reset chatbot-voice" type="button" aria-pressed="true" aria-label="Turn the robot's voice off" title="Robot voice">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>
+                  <path class="voice-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+                  <path class="voice-off" d="m16 9 5 6m0-6-5 6"/>
+                </svg>
+              </button>
+              <button id="chatbotReset" class="chatbot-reset" type="button">
+                Reset
+              </button>
+            </div>
           </div>
 
           <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite"></div>

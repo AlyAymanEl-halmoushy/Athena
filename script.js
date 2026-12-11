@@ -195,9 +195,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     <p>${event.location} · ${event.type}</p>
                 </div>
 
-                <button class="btn btn-outline event-btn" type="button">
-                    View Event
-                </button>
+                <a href="#" class="fancy event-btn" role="button">
+                    <span class="top-key"></span>
+                    <span class="text">Buy Tickets</span>
+                    <span class="bottom-key-1"></span>
+                    <span class="bottom-key-2"></span>
+                </a>
             `;
 
             eventsList.appendChild(card);
@@ -206,7 +209,10 @@ document.addEventListener("DOMContentLoaded", () => {
         // Event delegation: works for every rendered event button
         eventsList.addEventListener("click", e => {
             if (e.target.closest(".event-btn")) {
-                alert("ATHENA event details will be available soon.");
+                e.preventDefault();
+                if (window.athenaToast) {
+                    window.athenaToast("Ticket sales open soon.");
+                }
             }
         });
     }
@@ -455,7 +461,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (state.showing === "result" && state.result) {
                 calcLabel.textContent = "DAILY NEED";
                 calcUnit.textContent = "KCAL / DAY";
-                calcMain.textContent = state.result.tdee.toLocaleString("en-US");
+                calcMain.textContent = String(state.result.tdee);
             } else {
                 const field = FIELDS[state.active];
                 calcLabel.textContent = field.label;
@@ -888,6 +894,169 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+    // =========================
+    // ROBOT VOICE (text to speech)
+    // =========================
+
+    const chatbotVoiceBtn = document.getElementById("chatbotVoice");
+    const ttsSupported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+
+    let ttsOn = true;
+    let ttsVoices = [];
+    let ttsWarnedArabic = false;
+
+    try {
+        ttsOn = localStorage.getItem("athena-voice") !== "off";
+    } catch (error) {
+        ttsOn = true;
+    }
+
+    function ttsLoadVoices() {
+        ttsVoices = window.speechSynthesis.getVoices() || [];
+    }
+
+    function ttsPickVoice(lang) {
+
+        const list = ttsVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+
+        if (!list.length) return null;
+
+        const prefer = lang === "ar" ? ["ar-eg", "ar-sa"] : ["en-us", "en-gb"];
+
+        for (const code of prefer) {
+            const match = list.find(v => v.lang.toLowerCase().replace("_", "-") === code);
+            if (match) return match;
+        }
+
+        return list[0];
+    }
+
+    function ttsStop() {
+        if (ttsSupported) window.speechSynthesis.cancel();
+    }
+
+    function ttsBusy() {
+        return ttsSupported && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
+    }
+
+    function ttsSpeak(text) {
+
+        if (!ttsSupported || !ttsOn) return;
+
+        // browsers only allow speech after the visitor has clicked or tapped the page
+        if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+
+        const clean = text
+            .replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu, "")
+            .replace(/\s*[·•|→←]\s*/g, ", ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+        if (!clean) return;
+
+        // "English / عربي" lines are spoken one language at a time; long text is spoken sentence by sentence
+        const parts = [];
+
+        clean.split(/\s+\/\s+/).forEach(part => {
+            part.split(/(?<=[.!?؟…])\s+/).forEach(sentence => {
+                if (sentence.trim()) parts.push(sentence.trim());
+            });
+        });
+
+        parts.forEach(part => {
+
+            const arabic = /[\u0600-\u06FF]/.test(part);
+            const utterance = new SpeechSynthesisUtterance(part);
+            const voice = ttsPickVoice(arabic ? "ar" : "en");
+
+            if (voice) {
+                utterance.voice = voice;
+                utterance.lang = voice.lang;
+            } else {
+                utterance.lang = arabic ? "ar-EG" : "en-US";
+
+                if (arabic && ttsVoices.length && !ttsWarnedArabic && window.athenaToast) {
+                    ttsWarnedArabic = true;
+                    window.athenaToast("No Arabic voice is installed on this device.");
+                }
+            }
+
+            utterance.rate = 1;
+            utterance.pitch = arabic ? 1 : 0.85;
+
+            utterance.onstart = () => robotSpeaking(true);
+
+            const finished = () => {
+                setTimeout(() => {
+                    if (!ttsBusy()) robotSpeaking(false);
+                }, 60);
+            };
+
+            utterance.onend = finished;
+            utterance.onerror = finished;
+
+            window.speechSynthesis.speak(utterance);
+        });
+    }
+
+    function ttsRender() {
+
+        if (!chatbotVoiceBtn) return;
+
+        chatbotVoiceBtn.classList.toggle("is-off", !ttsOn);
+        chatbotVoiceBtn.setAttribute("aria-pressed", ttsOn ? "true" : "false");
+        chatbotVoiceBtn.setAttribute(
+            "aria-label",
+            ttsOn ? "Turn the robot's voice off" : "Turn the robot's voice on"
+        );
+        chatbotVoiceBtn.title = ttsOn ? "Voice on" : "Voice off";
+    }
+
+    if (ttsSupported) {
+
+        ttsLoadVoices();
+
+        if (window.speechSynthesis.addEventListener) {
+            window.speechSynthesis.addEventListener("voiceschanged", ttsLoadVoices);
+        }
+
+        // stop talking when the visitor leaves the page
+        window.addEventListener("pagehide", ttsStop);
+    }
+
+    if (chatbotVoiceBtn) {
+
+        if (!ttsSupported) {
+            chatbotVoiceBtn.hidden = true;
+        }
+
+        ttsRender();
+
+        chatbotVoiceBtn.addEventListener("click", () => {
+
+            ttsOn = !ttsOn;
+
+            try {
+                localStorage.setItem("athena-voice", ttsOn ? "on" : "off");
+            } catch (error) {
+                /* storage unavailable — ignore */
+            }
+
+            ttsRender();
+            ttsStop();
+
+            if (ttsOn) {
+                // let the visitor hear it straight away: read the last thing the robot said
+                const spoken = chatbotMessages ? chatbotMessages.querySelectorAll(".chatbot-message.bot:not(.typing)") : [];
+                const last = spoken[spoken.length - 1];
+                ttsSpeak(last ? last.textContent : "Hello, I am Athena.");
+            } else {
+                robotSpeaking(false);
+            }
+        });
+    }
+
+
     function chatbotAddMessage(text, type = "bot") {
 
         if (!chatbotMessages) return;
@@ -922,6 +1091,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             chatbotMessages.appendChild(message);
             chatbotScroll();
+
+            if (type === "bot") {
+                ttsSpeak(text);
+            }
         });
     }
 
@@ -946,7 +1119,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 chatbotOptions.appendChild(button);
             });
 
-            robotSpeaking(false);
+            if (!ttsBusy()) robotSpeaking(false);
         });
     }
 
@@ -957,9 +1130,10 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // cancel anything still being "typed"
+        // cancel anything still being "typed" or spoken
         chatbotToken += 1;
         chatbotChain = Promise.resolve();
+        ttsStop();
 
         chatbotMessages.innerHTML = "";
         chatbotOptions.innerHTML = "";
@@ -977,6 +1151,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // remove the buttons right away so they cannot be clicked twice
         if (chatbotOptions) chatbotOptions.innerHTML = "";
+
+        // a new choice interrupts whatever the robot was still saying
+        ttsStop();
 
         if (option.action === "language") {
 

@@ -1318,7 +1318,7 @@ body.light-mode .footer-bottom {
 
 .calc-layout {
     display: grid;
-    grid-template-columns: 1fr 410px;
+    grid-template-columns: 1fr 380px;
     gap: 60px;
     align-items: center;
     max-width: 960px;
@@ -1393,20 +1393,36 @@ body.light-mode .footer-bottom {
     line-height: 1.7;
 }
 
-/* ---------- the calculator itself (a physical object: same colors in both themes) ---------- */
+/* ---------- the calculator itself: a pastel desk calculator (same colors in both themes) ---------- */
+
+@font-face {
+    font-family: 'DSEG7';
+    src: url('fonts/DSEG7Classic-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
 
 .calculator {
+    --body: #b9a9e8;
+    --body-dark: #9c8bd6;
+    --ink: #6a6590;
+    --c-lilac: #a99ce2;
+    --c-rose: #f1b5c3;
+    --c-sun: #f3e7a9;
+    --c-mint: #a9dbb9;
+    --c-sky: #a9d9ee;
+
     width: 100%;
-    max-width: 410px;
+    max-width: 380px;
     margin: 0 auto;
-    padding: 22px 22px 24px;
-    background: linear-gradient(#272727, #1a1a1a);
-    border: 1px solid #000000;
-    border-radius: 16px;
+    padding: 22px 22px 26px;
+    background: linear-gradient(160deg, #c6b9ee, var(--body) 45%, #b09fe2);
+    border-radius: 34px;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 8px 0 #0b0b0b,
-        0 22px 34px rgba(0, 0, 0, 0.35);
+        inset 0 2px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -4px 0 rgba(90, 70, 160, 0.18),
+        0 10px 0 #8a79c6,
+        0 26px 38px rgba(0, 0, 0, 0.35);
     outline: none;
     user-select: none;
     -webkit-user-select: none;
@@ -1416,33 +1432,36 @@ body.light-mode .footer-bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin: 0 6px 12px;
 }
 
 .calc-brand-name {
-    color: #c9a227;
+    color: #fff;
     font-family: var(--font-heading);
     font-weight: 400;
-    font-size: 18px;
+    font-size: 17px;
     letter-spacing: 4px;
+    text-shadow: 0 1px 0 rgba(90, 70, 160, 0.45);
 }
 
 .calc-brand-model {
-    color: #7a7a7a;
+    color: rgba(255, 255, 255, 0.78);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
+/* the LCD sits in a recessed lilac window, like the real thing */
 .calc-display {
-    min-height: 118px;
-    margin-bottom: 10px;
-    padding: 10px 14px 9px;
-    background: #d6cd9a;
-    border: 2px solid #0c0c0c;
-    border-radius: 6px;
-    box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.35);
-    color: #1a1608;
+    margin-bottom: 16px;
+    padding: 12px 16px 10px;
+    background: #bdc3b1;
+    border-radius: 10px;
+    box-shadow:
+        inset 0 4px 8px rgba(40, 50, 30, 0.35),
+        0 0 0 6px #cdc1f2,
+        0 0 0 8px rgba(120, 100, 190, 0.35);
+    color: #262a22;
 }
 
 .calc-display-top {
@@ -1451,16 +1470,17 @@ body.light-mode .footer-bottom {
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
-    opacity: 0.75;
+    opacity: 0.7;
 }
 
 .calc-display-main {
-    min-height: 58px;
+    min-height: 56px;
     overflow: hidden;
-    font-family: var(--font-heading);
-    font-size: 46px;
-    line-height: 1.25;
-    letter-spacing: 2px;
+    font-family: 'DSEG7', 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.4;
+    letter-spacing: 3px;
     text-align: right;
     white-space: nowrap;
 }
@@ -1468,7 +1488,7 @@ body.light-mode .footer-bottom {
 .calc-display-sub {
     min-height: 16px;
     overflow: hidden;
-    color: #3b3414;
+    color: #3a3f33;
     font-size: 11px;
     font-weight: 600;
     text-align: right;
@@ -1484,139 +1504,145 @@ body.light-mode .footer-bottom {
 .calc-memory {
     display: grid;
     grid-template-columns: 1fr 1fr 1.3fr;
-    gap: 6px;
-    margin-bottom: 14px;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 7px;
+    background: linear-gradient(rgba(38, 42, 34, 0.28), rgba(38, 42, 34, 0.28)) top / 100% 1px no-repeat;
 }
 
 .calc-memory-cell {
     min-width: 0;
-    padding: 6px 9px;
-    background: #0e0e0e;
-    border: 1px solid #000000;
-    border-radius: 4px;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
 }
 
 .calc-memory-cell span {
     display: block;
-    color: #7d7d7d;
     font-size: 8px;
     font-weight: 800;
     letter-spacing: 1.5px;
+    opacity: 0.65;
 }
 
 .calc-memory-cell strong {
     display: block;
     overflow: hidden;
-    color: #e5c45a;
-    font-family: var(--font-heading);
-    font-weight: 400;
-    font-size: 16px;
+    font-family: 'DSEG7', 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 13px;
     letter-spacing: 1px;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.calc-row {
+/* sex + activity: small round keys in two groups */
+.calc-opts {
     display: grid;
-    gap: 7px;
-    margin-bottom: 9px;
+    grid-template-columns: 2fr 5fr;
+    gap: 16px;
+    margin-bottom: 16px;
 }
-
-.calc-row-3 { grid-template-columns: repeat(3, 1fr); }
-.calc-row-2 { grid-template-columns: repeat(2, 1fr); }
-.calc-row-5 { grid-template-columns: repeat(5, 1fr); }
 
 .calc-caption {
-    margin: 4px 0 6px;
-    color: #8a8a8a;
-    font-size: 9px;
+    display: block;
+    margin: 0 0 6px 2px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 8px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 1px 0 rgba(90, 70, 160, 0.35);
 }
+
+.calc-opt-keys {
+    display: grid;
+    gap: 7px;
+}
+
+.calc-opt-2 { grid-template-columns: repeat(2, 1fr); }
+.calc-opt-5 { grid-template-columns: repeat(5, 1fr); }
 
 .calc-pad {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 46px;
-    gap: 8px;
-    margin-top: 12px;
+    gap: 12px;
 }
 
-/* ---------- keys: plain, classic, raised keys (no glow) ---------- */
+/* ---------- keys: round mechanical caps sitting in a darker ring ---------- */
 
 .ckey {
+    --cap: var(--c-lilac);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 0 4px;
-    background: linear-gradient(#4b4b4b, #363636);
-    border: 1px solid #000000;
-    border-radius: 6px;
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--cap) 82%, #fff), var(--cap) 72%);
+    border-radius: 50%;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        0 3px 0 #090909;
-    color: #f1f1f1;
+        inset 0 2px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -4px 0 rgba(60, 40, 110, 0.14),
+        0 0 0 4px var(--body-dark),
+        0 5px 0 4px #8a79c6;
+    color: var(--ink);
     cursor: pointer;
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    transition: background 0.12s ease;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
 }
 
+.ckey-lilac { --cap: var(--c-lilac); }
+.ckey-rose  { --cap: var(--c-rose); }
+.ckey-sun   { --cap: var(--c-sun); }
+.ckey-mint  { --cap: var(--c-mint); }
+.ckey-sky   { --cap: var(--c-sky); }
+
 .ckey:hover {
-    background: linear-gradient(#585858, #414141);
+    filter: brightness(1.05);
 }
 
 .ckey:active,
 .ckey.is-pressed {
+    transform: translateY(4px);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -2px 0 rgba(60, 40, 110, 0.14),
+        0 0 0 4px var(--body-dark),
+        0 1px 0 4px #8a79c6;
+}
+
+/* the chosen field / sex / activity stays pushed in and ringed */
+.ckey.is-on {
     transform: translateY(3px);
+    filter: brightness(0.94) saturate(1.2);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 0 0 #090909;
-}
-
-.ckey.is-on,
-.ckey-equals {
-    background: linear-gradient(#e5c45a, #c9a227);
-    border-color: #5c4a0d;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.45),
-        0 3px 0 #4a3a08;
-    color: #141414;
-}
-
-.ckey.is-on:hover,
-.ckey-equals:hover {
-    background: linear-gradient(#ecd070, #d1aa2c);
-}
-
-.ckey.is-on:active,
-.ckey-equals:active,
-.ckey-equals.is-pressed {
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.3),
-        0 0 0 #4a3a08;
+        inset 0 2px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -2px 0 rgba(60, 40, 110, 0.18),
+        0 0 0 4px #6f5bc2,
+        0 2px 0 4px #8a79c6;
+    color: #3f3a72;
 }
 
 .ckey-small {
-    min-height: 36px;
-    font-size: 11px;
+    font-size: 9px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
+}
+
+.ckey-small[data-gender] {
+    font-size: 18px;
 }
 
 .ckey-field {
-    min-height: 54px;
-    gap: 2px;
+    gap: 3px;
 }
 
 .ckey-name {
-    font-size: 10px;
+    font-size: 8.5px;
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
 }
 
 .ckey-value {
@@ -1625,27 +1651,36 @@ body.light-mode .footer-bottom {
 }
 
 .ckey-clear {
-    background: linear-gradient(#a33a3a, #7d2525);
-    font-size: 14px;
+    font-size: 17px;
+    font-weight: 700;
 }
 
-.ckey-clear:hover {
-    background: linear-gradient(#b04545, #8a2b2b);
+.ckey-back {
+    font-size: 20px;
 }
 
+/* "=" is a tall pill down the right edge */
 .ckey-equals {
-    grid-row: span 2;
-    min-height: 100%;
-    font-size: 30px;
+    grid-row: span 3;
+    aspect-ratio: auto;
+    border-radius: 999px;
+    font-size: 34px;
 }
 
 .ckey-zero {
     grid-column: span 2;
+    aspect-ratio: auto;
+    border-radius: 999px;
 }
 
 .ckey.is-missing {
-    background: linear-gradient(#7a2f2f, #5a2222);
-    border-color: #000000;
+    --cap: #f09aa9;
+    animation: calcNudge 0.35s ease 2;
+}
+
+@keyframes calcNudge {
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
 }
 
 /* ==================== CHATBOT (ROBOT) ==================== */
@@ -1935,6 +1970,25 @@ body.light-mode .footer-bottom {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 #090909;
 }
 
+.chatbot-voice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+}
+
+.chatbot-voice .voice-off {
+    display: none;
+}
+
+.chatbot-voice.is-off .voice-waves {
+    display: none;
+}
+
+.chatbot-voice.is-off .voice-off {
+    display: block;
+}
+
 .chatbot-messages {
     flex: 1;
     min-height: 0;
@@ -2112,7 +2166,19 @@ body.light-mode .chatbot-reset:active {
     }
 
     .calc-display-main {
-        font-size: 38px;
+        font-size: 34px;
+    }
+
+    .ckey {
+        font-size: 19px;
+    }
+
+    .ckey-name {
+        font-size: 7.5px;
+    }
+
+    .ckey-value {
+        font-size: 13px;
     }
 
     .chatbot-messages {

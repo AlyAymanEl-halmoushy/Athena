@@ -77,6 +77,7 @@
 
 
         <div class="join-card">
+            <div class="texture" aria-hidden="true"></div>
 
             <div class="card-top">
                 <span>CREATE ACCOUNT</span>
@@ -89,12 +90,15 @@
                 <div class="form-group">
                     <label for="fullName">FULL NAME</label>
 
-                    <input
+                    <div class="field-wrap">
+                        <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M12 12.5a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Z"></path><path d="M3.5 20.5c.6-4 3.8-6 8.5-6s7.9 2 8.5 6H3.5Z"></path></g></svg>
+                        <input
                         type="text"
                         id="fullName"
                         placeholder="Enter your full name"
                         autocomplete="name"
                     >
+                    </div>
 
                     <small class="error" id="nameError"></small>
                 </div>
@@ -103,12 +107,15 @@
                 <div class="form-group">
                     <label for="email">EMAIL ADDRESS</label>
 
-                    <input
+                    <div class="field-wrap">
+                        <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M21.6365 5H3L12.2275 12.3636L21.6365 5Z"></path><path d="M16.5 11.5L22.5 6.5V17L16.5 11.5Z"></path><path d="M8 11.5L2 6.5V17L8 11.5Z"></path><path d="M9.5 12.5L2.81805 18.5002H21.6362L15 12.5L12 15L9.5 12.5Z"></path></g></svg>
+                        <input
     type="email"
     id="email"
     placeholder="Enter your email"
     required
 >
+                    </div>
 
                     <small class="error" id="emailError"></small>
                 </div>
@@ -119,6 +126,7 @@
 
                     <div class="password-wrapper">
 
+                        <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M3.5 15.5503L9.20029 9.85L12.3503 13L11.6 13.7503H10.25L9.8 15.1003L8 16.0003L7.55 18.2503L5.5 19.6003H3.5V15.5503Z"></path><path d="M16 3.5H11L8.5 6L16 13.5L21 8.5L16 3.5Z"></path><path d="M16 10.5L18 8.5L15 5.5H13L12 6.5L16 10.5Z"></path></g></svg>
                         <input
                             type="password"
                             id="password"
@@ -153,12 +161,15 @@
                 <div class="form-group">
                     <label for="confirmPassword">CONFIRM PASSWORD</label>
 
-                    <input
+                    <div class="field-wrap">
+                        <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M3.5 15.5503L9.20029 9.85L12.3503 13L11.6 13.7503H10.25L9.8 15.1003L8 16.0003L7.55 18.2503L5.5 19.6003H3.5V15.5503Z"></path><path d="M16 3.5H11L8.5 6L16 13.5L21 8.5L16 3.5Z"></path><path d="M16 10.5L18 8.5L15 5.5H13L12 6.5L16 10.5Z"></path></g></svg>
+                        <input
                         type="password"
                         id="confirmPassword"
                         placeholder="Confirm your password"
                         autocomplete="new-password"
                     >
+                    </div>
 
                     <small class="error" id="confirmError"></small>
                 </div>

@@ -2,9 +2,9 @@
    Load this AFTER the page's own stylesheet. */
 
 /* ---------- 1. no lines around anything (the robot drawing is left alone) ---------- */
-*:not([class*="robot"]):not([class*="robot"] *),
-*:not([class*="robot"])::before,
-*:not([class*="robot"])::after {
+*:not([class*="robot"]):not([class*="robot"] *):not(.fancy),
+*:not([class*="robot"]):not(.fancy)::before,
+*:not([class*="robot"]):not(.fancy)::after {
     border-width: 0 !important;
     outline: none !important;
 }
@@ -16,7 +16,7 @@
 .card-glow { display: none !important; }
 .navbar a::after { display: none !important; }
 #navbar, .navbar, .join-card, .signin-card { box-shadow: none !important; }
-.calculator button, .chatbot-option, .chatbot-reset { box-shadow: 0 4px 10px rgba(0,0,0,.25) !important; }
+.chatbot-option, .chatbot-reset, .chatbot-voice { box-shadow: 0 4px 10px rgba(0,0,0,.25) !important; }
 .success-notification { box-shadow: 0 15px 40px rgba(0,0,0,.35) !important; }
 
 /* inputs stay visible without a border */
@@ -25,34 +25,118 @@ input:not([type="checkbox"]):not([type="radio"]):focus { background-color: rgba(
 /* keyboard users still see where they are */
 a:focus-visible, button:focus-visible, [tabindex]:focus-visible { filter: brightness(1.35); text-decoration: underline; }
 
-/* ---------- 2. theme switch ---------- */
-#themeToggle {
-    position: relative; flex: 0 0 auto;
-    width: 62px !important; height: 32px !important; padding: 0 !important;
-    border: 0 !important; border-radius: 999px !important;
-    background: linear-gradient(135deg, #0f1730, #2a3a6b) !important;
-    font-size: 0 !important; cursor: pointer; overflow: hidden;
-    transform: none !important; transition: background .35s;
+/* ---------- 2. theme switch (sun / moon) ---------- */
+#themeToggle.athena-toggle {
+    position: relative; flex: 0 0 auto; display: grid; place-items: center;
+    width: 44px !important; height: 44px !important; padding: 0 !important; margin: 0;
+    border-radius: 50% !important; cursor: pointer; overflow: hidden; line-height: 1;
+    background: rgba(201, 162, 39, .14) !important;
+    color: var(--gold-light, #e5c45a) !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 162, 39, .35) !important;
+    font-size: 0 !important; transform: none !important;
+    transition: background .3s, color .3s;
 }
-#themeToggle > * { display: none; }
-#themeToggle::before {           /* knob */
-    content: ""; position: absolute; top: 3px; left: 3px;
-    width: 26px; height: 26px; border-radius: 50%; background: #f4f1e6;
-    box-shadow: 0 2px 6px rgba(0,0,0,.35);
-    transition: transform .35s cubic-bezier(.5,1.6,.4,1), background .35s;
+#themeToggle.athena-toggle:hover { background: rgba(201, 162, 39, .28) !important; }
+#themeToggle.athena-toggle .icon {
+    grid-column: 1 / 1; grid-row: 1 / 1; display: grid; place-items: center;
+    transition: transform 500ms;
 }
-#themeToggle::after {            /* icon inside the knob */
-    content: ""; position: absolute; top: 8px; left: 8px; width: 16px; height: 16px;
-    background: #1d2850;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 14.5A9.5 9.5 0 0 1 9.500 3a9.5 9.5 0 1 0 11.500 11.500z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 14.5A9.5 9.5 0 0 1 9.500 3a9.5 9.5 0 1 0 11.500 11.500z'/%3E%3C/svg%3E") center / contain no-repeat;
-    transition: transform .35s cubic-bezier(.5,1.6,.4,1);
+#themeToggle.athena-toggle .icon svg { width: 24px; height: 24px; display: block; }
+#themeToggle.athena-toggle .icon--moon { transition-delay: 200ms; }
+#themeToggle.athena-toggle .icon--sun { transform: scale(0); }
+body.light #themeToggle.athena-toggle, body.light-mode #themeToggle.athena-toggle {
+    color: #8a6d0b !important; background: rgba(201, 162, 39, .22) !important;
 }
-body.light-mode #themeToggle, body.light #themeToggle { background: linear-gradient(135deg, #f3d77a, #c9a227) !important; }
-body.light-mode #themeToggle::before, body.light #themeToggle::before { transform: translateX(30px); background: #fff; }
-body.light-mode #themeToggle::after, body.light #themeToggle::after {
-    transform: translateX(30px); background: #b8860b;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cg stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8'/%3E%3C/g%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cg stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8'/%3E%3C/g%3E%3C/svg%3E");
+body.light #themeToggle.athena-toggle .icon--moon,
+body.light-mode #themeToggle.athena-toggle .icon--moon { transform: rotate(360deg) scale(0); }
+body.light #themeToggle.athena-toggle .icon--sun,
+body.light-mode #themeToggle.athena-toggle .icon--sun { transition-delay: 200ms; transform: scale(1) rotate(360deg); }
+
+/* ---------- 2b. Buy Tickets button (corner-gap outline) ---------- */
+.fancy {
+    --fancy-line: var(--white, #f5f5f5);
+    --fancy-gap: #121212;                      /* must match the card behind it */
+    position: relative; display: inline-block; box-sizing: border-box; margin: 0;
+    padding: 1.15em 2em; background: transparent; border: 2px solid var(--fancy-line);
+    border-radius: 0; color: var(--fancy-line); cursor: pointer; float: none;
+    font-size: 13px; font-weight: 700; letter-spacing: .05em; text-decoration: none; white-space: nowrap;
+    user-select: none; transition: all .3s ease-in-out;
 }
+body.light-mode .fancy, body.light .fancy { --fancy-line: #111; --fancy-gap: var(--card, #fff); }
+.fancy::before {
+    content: " "; position: absolute; top: 50%; left: 1.5em; width: 1.5625rem; height: 2px;
+    background: var(--fancy-line); transform: translateY(-50%);
+    transition: background .3s linear, width .3s linear;
+}
+.fancy .text {
+    display: block; padding-left: 2em; font-size: 1.125em; line-height: 1.33333em; text-align: left;
+    text-transform: uppercase; color: var(--fancy-line); transition: all .3s ease-in-out;
+}
+.fancy .top-key, .fancy .bottom-key-1, .fancy .bottom-key-2 {
+    position: absolute; height: 2px; background: var(--fancy-gap);
+}
+.fancy .top-key { top: -2px; left: .625rem; width: 1.5625rem; transition: width .5s ease-out, left .3s ease-out; }
+.fancy .bottom-key-1 { right: 1.875rem; bottom: -2px; width: 1.5625rem; transition: width .5s ease-out, right .3s ease-out; }
+.fancy .bottom-key-2 { right: .625rem; bottom: -2px; width: .625rem; transition: width .5s ease-out, right .3s ease-out; }
+.fancy:hover { background: var(--gold, #c9a227); border-color: var(--gold, #c9a227); }
+.fancy:hover::before { width: .9375rem; background: #0a0a0a; }
+.fancy:hover .text { padding-left: 1.5em; color: #0a0a0a; }
+.fancy:hover .top-key { left: -2px; width: 0; }
+.fancy:hover .bottom-key-1, .fancy:hover .bottom-key-2 { right: 0; width: 0; }
+.fancy:focus-visible { filter: none; text-decoration: none; box-shadow: 0 0 0 3px rgba(201, 162, 39, .5); }
+
+/* small confirmation toast (replaces alert) */
+.athena-toast {
+    position: fixed; left: 50%; bottom: 28px; z-index: 9000; max-width: 90vw;
+    padding: 12px 20px; border-radius: 999px; transform: translate(-50%, 20px); opacity: 0;
+    background: var(--gold, #c9a227); color: #0a0a0a; font: 600 14px Inter, sans-serif;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35) !important; pointer-events: none;
+    transition: opacity .3s, transform .3s;
+}
+.athena-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 2c. Back to top ---------- */
+.back-top {
+    position: fixed; right: 24px; bottom: 24px; z-index: 8000;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    width: 50px; height: 50px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    background: var(--gold, #c9a227);
+    box-shadow: 0 0 0 4px rgba(201, 162, 39, .28), 0 10px 24px rgba(0, 0, 0, .35) !important;
+    opacity: 0; visibility: hidden; transform: translateY(14px);
+    transition: width .3s, border-radius .3s, background .3s, opacity .3s, transform .3s, visibility .3s;
+}
+.back-top.show { opacity: 1; visibility: visible; transform: none; }
+.back-top svg { width: 12px; fill: #0a0a0a; transition: transform .3s; }
+.back-top::before {
+    content: "Back to Top"; position: absolute; bottom: -20px; color: #0a0a0a;
+    font: 700 0 Inter, sans-serif; white-space: nowrap; transition: font-size .3s;
+}
+.back-top:hover { width: 140px; border-radius: 50px; background: var(--gold-light, #e5c45a); }
+.back-top:hover svg { transform: translateY(-200%); }
+.back-top:hover::before { font-size: 13px; bottom: unset; }
+@media (max-width: 560px) { .back-top { right: 16px; bottom: 16px; } }
+@media (prefers-reduced-motion: reduce) { .back-top, .back-top * { transition: none; } }
+
+/* ---------- 2d. sign in / join: rounded card, grain texture, icon fields ---------- */
+.signin-card, .join-card { border-radius: 22px; }
+.texture {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit; opacity: .09;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.signin-card > *:not(.texture):not(.card-glow), .join-card > *:not(.texture) { position: relative; z-index: 1; }
+.input-wrapper, .field-wrap, .password-wrapper { position: relative; }
+.field-icon {
+    position: absolute; left: 14px; top: 50%; z-index: 2; transform: translateY(-50%);
+    color: var(--gold-light, #e5c45a); pointer-events: none; transition: color .25s;
+}
+body.light-mode .field-icon, body.light .field-icon { color: #8a6d0b; }
+.input-wrapper:focus-within .field-icon, .field-wrap:focus-within .field-icon,
+.password-wrapper:focus-within .field-icon { color: var(--gold, #c9a227); }
+.input-wrapper input, .field-wrap input, .password-wrapper input {
+    padding-left: 52px !important; border-radius: 12px !important;
+}
+.signin-button, .join-card .btn-primary, .join-card button[type="submit"] { border-radius: 12px; }
+.password-toggle { border-radius: 8px; }
 
 /* ---------- 3. loader: Athena's owl ---------- */
 #athenaLoader {
