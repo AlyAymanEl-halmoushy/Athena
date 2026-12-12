@@ -1082,6 +1082,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const message = document.createElement("div");
             message.className = `chatbot-message ${type}`;
+            message.textContent = text;
 
             // Arabic text should read right-to-left
             if (/[\u0600-\u06FF]/.test(text)) {
@@ -1089,29 +1090,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             chatbotMessages.appendChild(message);
+            chatbotScroll();
 
-            if (type !== "bot" || chatbotReducedMotion) {
-                message.textContent = text;
-                chatbotScroll();
-                if (type === "bot") ttsSpeak(text);
-                return;
+            if (type === "bot") {
+                ttsSpeak(text);
             }
-
-            // the robot's words appear one by one and its mouth moves with them
-            ttsSpeak(text);
-            chatbotMessages.setAttribute("aria-busy", "true");
-
-            const delay = Math.max(14, Math.min(40, 2600 / text.length));
-
-            for (const ch of text) {
-                if (token !== chatbotToken) break;
-                message.textContent += ch;
-                if (window.athenaMascot) window.athenaMascot.feed(ch);
-                chatbotScroll();
-                await chatbotWait(delay);
-            }
-
-            chatbotMessages.removeAttribute("aria-busy");
         });
     }
 
@@ -1235,7 +1218,103 @@ document.addEventListener("DOMContentLoaded", () => {
 
     chatbotStart();
 
-    // The robot mascot (eyes, head, blink, mouth) is animated in mascot.js
+    // =========================
+    // ROBOT: eyes follow the pointer
+    // =========================
+
+    if (robotEl) {
+
+        const head = document.getElementById("robotHead");
+
+        const eyes = Array.from(robotEl.querySelectorAll(".robot-eye")).map(eye => ({
+            eye: eye,
+            iris: eye.querySelector(".robot-iris"),
+            x: 0,
+            y: 0
+        }));
+
+        const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+        let tilt = 0;
+        let visible = false;
+        let running = false;
+
+        const follow = event => {
+            pointer.x = event.clientX;
+            pointer.y = event.clientY;
+        };
+
+        window.addEventListener("pointermove", follow, { passive: true });
+        window.addEventListener("pointerdown", follow, { passive: true });
+
+        function frame() {
+
+            if (!visible) {
+                running = false;
+                return;
+            }
+
+            const ease = chatbotReducedMotion ? 1 : 0.22;
+
+            eyes.forEach(item => {
+
+                const rect = item.eye.getBoundingClientRect();
+                const dx = pointer.x - (rect.left + rect.width / 2);
+                const dy = pointer.y - (rect.top + rect.height / 2);
+                const distance = Math.hypot(dx, dy) || 1;
+
+                // how far the iris can travel inside the eye, and how far away the pointer must be to reach it
+                const room = (item.eye.clientWidth - item.iris.offsetWidth) / 2 - 1;
+                const reach = Math.min(1, distance / 160);
+
+                item.x += (dx / distance * room * reach - item.x) * ease;
+                item.y += (dy / distance * room * reach - item.y) * ease;
+
+                item.iris.style.transform =
+                    "translate(" + item.x.toFixed(2) + "px, " + item.y.toFixed(2) + "px)";
+            });
+
+            // the head leans a little toward the pointer
+            const headRect = head.getBoundingClientRect();
+            const side = (pointer.x - (headRect.left + headRect.width / 2)) / (window.innerWidth / 2);
+            const wanted = chatbotReducedMotion ? 0 : Math.max(-1, Math.min(1, side)) * 4;
+
+            tilt += (wanted - tilt) * 0.12;
+            head.style.transform = "rotate(" + tilt.toFixed(2) + "deg)";
+
+            requestAnimationFrame(frame);
+        }
+
+        function start() {
+            if (!running) {
+                running = true;
+                requestAnimationFrame(frame);
+            }
+        }
+
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(entries => {
+                visible = entries[0].isIntersecting;
+                if (visible) start();
+            }).observe(robotEl);
+        } else {
+            visible = true;
+            start();
+        }
+
+        // blink now and then
+        function blinkLater() {
+            setTimeout(() => {
+                robotEl.classList.add("is-blinking");
+                setTimeout(() => {
+                    robotEl.classList.remove("is-blinking");
+                    blinkLater();
+                }, 130);
+            }, 2500 + Math.random() * 3500);
+        }
+
+        if (!chatbotReducedMotion) blinkLater();
+    }
 
 
 

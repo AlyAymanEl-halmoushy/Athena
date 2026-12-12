@@ -1709,46 +1709,200 @@ body.light-mode .footer-bottom {
     justify-content: center;
 }
 
-/* the mascot is an inline SVG (see index.html + mascot.js); font-size on .robot resizes all of it */
+/* the robot is drawn in em units, so changing font-size resizes all of it */
 
 .robot {
-    width: 27em;
+    width: 24em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     font-size: 10px;
     user-select: none;
     -webkit-user-select: none;
 }
 
-.robot-wrap { position: relative; }
-
-.robot-wrap::before {
-    content: "";
-    position: absolute;
-    inset: 6% -10% 0;
-    background: radial-gradient(closest-side, rgba(201, 162, 39, 0.22), transparent 72%);
-    pointer-events: none;
+.robot-antenna {
+    position: relative;
+    width: 0.7em;
+    height: 3.4em;
+    background: #4a4a4a;
+    border: 0.2em solid #0a0a0a;
+    border-bottom: 0;
+    border-radius: 0.3em 0.3em 0 0;
 }
 
-.robot svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+.robot-antenna::before {
+    content: "";
+    position: absolute;
+    top: -1.5em;
+    left: 50%;
+    width: 1.8em;
+    height: 1.8em;
+    margin-left: -0.9em;
+    background: #c9a227;
+    border: 0.3em solid #0a0a0a;
+    border-radius: 50%;
+}
 
-.mk-dk  { fill: #12203f; stroke: #2c3d68; stroke-width: 1.2; }
-.mk-wh  { fill: #eef1f7; }
-.mk-wst { stroke: #eef1f7; fill: none; }
-.mk-ac  { fill: var(--gold); }
-.mk-acs { stroke: var(--gold); fill: none; stroke-linecap: round; }
-.mk-gd  { stroke: var(--gold-light); fill: none; stroke-linecap: round; }
-.mk-gl  { filter: drop-shadow(0 0 4px var(--gold)); }
+.robot-head {
+    position: relative;
+    width: 24em;
+    height: 20em;
+    padding: 1.8em;
+    background: linear-gradient(#313131, #1d1d1d);
+    border: 0.3em solid #0a0a0a;
+    border-radius: 2.4em;
+    box-shadow:
+        inset 0 0.2em 0 rgba(255, 255, 255, 0.1),
+        0 0.6em 0 #0a0a0a;
+    will-change: transform;
+}
 
-#mkBody { animation: mkFloat 4s ease-in-out infinite; }
-#mkArm  { transform-origin: 96px 186px; }
-#mkHead { transform-origin: 150px 150px; transition: transform 0.25s ease-out; }
-#mkEyes { transform-box: fill-box; transform-origin: center; transition: transform 0.08s; }
-#mkPL, #mkPR { transition: transform 0.12s ease-out; }
+.robot-ear {
+    position: absolute;
+    top: 6.2em;
+    width: 1.8em;
+    height: 6em;
+    background: linear-gradient(#c9a227, #8a6d0b);
+    border: 0.3em solid #0a0a0a;
+    border-radius: 0.6em;
+}
 
-.robot.is-blinking #mkEyes { transform: scaleY(0.1); }
-.robot.is-speaking #mkArm  { animation: mkGesture 0.9s ease-in-out infinite alternate; }
+.robot-ear-left  { left: -2em; }
+.robot-ear-right { right: -2em; }
 
-@keyframes mkFloat   { 50% { transform: translateY(-5px); } }
-@keyframes mkGesture { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
+.robot-bolt {
+    position: absolute;
+    width: 0.9em;
+    height: 0.9em;
+    background: #5a5a5a;
+    border: 0.2em solid #0a0a0a;
+    border-radius: 50%;
+}
+
+.robot-bolt-1 { top: 0.7em;    left: 0.7em; }
+.robot-bolt-2 { top: 0.7em;    right: 0.7em; }
+.robot-bolt-3 { bottom: 0.7em; left: 0.7em; }
+.robot-bolt-4 { bottom: 0.7em; right: 0.7em; }
+
+.robot-face {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.7em 0 1.5em;
+    background: #090909;
+    border: 0.25em solid #000000;
+    border-radius: 1.4em;
+    box-shadow: inset 0 0.3em 0.6em rgba(0, 0, 0, 0.8);
+}
+
+.robot-eyes {
+    display: flex;
+    gap: 2.6em;
+}
+
+.robot-eye {
+    position: relative;
+    width: 6.4em;
+    height: 6.4em;
+    overflow: hidden;
+    background: #ececec;
+    border: 0.4em solid #2b2b2b;
+    border-radius: 50%;
+}
+
+.robot-iris {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3em;
+    height: 3em;
+    margin: -1.5em 0 0 -1.5em;
+    display: grid;
+    place-items: center;
+    background: #c9a227;
+    border-radius: 50%;
+    will-change: transform;
+}
+
+.robot-pupil {
+    width: 1.3em;
+    height: 1.3em;
+    background: #050505;
+    border-radius: 50%;
+}
+
+.robot-lid {
+    position: absolute;
+    inset: 0;
+    background: #2b2b2b;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.09s ease;
+}
+
+.robot.is-blinking .robot-lid {
+    transform: scaleY(1);
+}
+
+.robot-mouth {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    height: 2.4em;
+}
+
+.robot-mouth i {
+    display: block;
+    width: 1em;
+    height: 0.6em;
+    background: #555555;
+    border-radius: 0.2em;
+}
+
+.robot.is-speaking .robot-mouth i {
+    background: #c9a227;
+    animation: robotTalk 0.45s ease-in-out infinite alternate;
+}
+
+.robot.is-speaking .robot-mouth i:nth-child(2) { animation-delay: 0.08s; }
+.robot.is-speaking .robot-mouth i:nth-child(3) { animation-delay: 0.16s; }
+.robot.is-speaking .robot-mouth i:nth-child(4) { animation-delay: 0.24s; }
+.robot.is-speaking .robot-mouth i:nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes robotTalk {
+    from { height: 0.6em; }
+    to   { height: 2.2em; }
+}
+
+.robot-neck {
+    width: 7em;
+    height: 1.6em;
+    background: linear-gradient(90deg, #222222, #3a3a3a, #222222);
+    border: 0.3em solid #0a0a0a;
+    border-top: 0;
+    border-bottom: 0;
+}
+
+.robot-plate {
+    width: 17em;
+    padding: 0.55em 0 0.45em;
+    background: linear-gradient(#313131, #1f1f1f);
+    border: 3px solid #0a0a0a;
+    border-radius: 12px 12px 6px 6px;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.1),
+        0 5px 0 #0a0a0a;
+    color: #c9a227;
+    font-family: var(--font-heading);
+    font-size: 1.7em;
+    letter-spacing: 0.35em;
+    text-align: center;
+    text-indent: 0.35em;
+}
 
 /* ---------- chat panel ---------- */
 
@@ -2220,15 +2374,9 @@ body.light-mode .success-notification b {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #mkBody,
-    .robot.is-speaking #mkArm {
+    .robot.is-speaking .robot-mouth i {
         animation: none;
-    }
-
-    #mkHead,
-    #mkPL,
-    #mkPR {
-        transition: none;
+        height: 1.4em;
     }
 
     .chatbot-message,
