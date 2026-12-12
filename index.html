@@ -449,39 +449,56 @@
 
         <div class="robot-wrap">
           <div class="robot" id="robot" aria-hidden="true">
-            <span class="robot-antenna"></span>
-
-            <div class="robot-head" id="robotHead">
-              <span class="robot-ear robot-ear-left"></span>
-              <span class="robot-ear robot-ear-right"></span>
-
-              <span class="robot-bolt robot-bolt-1"></span>
-              <span class="robot-bolt robot-bolt-2"></span>
-              <span class="robot-bolt robot-bolt-3"></span>
-              <span class="robot-bolt robot-bolt-4"></span>
-
-              <div class="robot-face">
-                <div class="robot-eyes">
-                  <div class="robot-eye">
-                    <span class="robot-iris"><span class="robot-pupil"></span></span>
-                    <span class="robot-lid"></span>
-                  </div>
-                  <div class="robot-eye">
-                    <span class="robot-iris"><span class="robot-pupil"></span></span>
-                    <span class="robot-lid"></span>
-                  </div>
-                </div>
-
-                <div class="robot-mouth">
-                  <i></i><i></i><i></i><i></i><i></i>
-                </div>
-              </div>
-            </div>
-
-            <span class="robot-neck"></span>
-            <div class="robot-plate">ATHENA</div>
+          <svg viewBox="0 0 300 520" focusable="false" aria-hidden="true">
+            <ellipse class="mk-acs mk-gl" cx="150" cy="498" rx="128" ry="16" stroke-width="3"/>
+            <ellipse class="mk-acs" cx="150" cy="498" rx="92" ry="10" stroke-width="1.5" opacity=".5"/>
+            <g id="mkBody">
+              <path class="mk-dk" d="M112 290h36l-4 102h-30zM152 290h36l2 102h-30z"/>
+              <path class="mk-wh" d="M116 300h26l-3 72h-20zM158 300h26l-1 72h-22zM114 392h30l-3 78h-24zM156 392h30l-3 78h-24z"/>
+              <ellipse class="mk-dk" cx="129" cy="390" rx="17" ry="13"/><ellipse class="mk-dk" cx="171" cy="390" rx="17" ry="13"/>
+              <path class="mk-acs mk-gl" d="M124 380v20M176 380v20" stroke-width="3"/>
+              <path class="mk-wh" d="M102 470h46l8 20h-58zM152 470h46l8 20h-58z"/>
+              <path class="mk-ac mk-gl" d="M98 490h60v6h-60zM148 490h60v6h-60z"/>
+              <path class="mk-dk" d="M104 168Q150 150 196 168L204 266Q150 292 96 266Z"/>
+              <rect class="mk-dk" x="110" y="262" width="80" height="34" rx="8"/>
+              <path class="mk-acs mk-gl" d="M114 200l14-8M186 200l-14-8M118 244l14 6M182 244l-14 6M150 160v8" stroke-width="3"/>
+              <path d="M143 222l7-17l7 17M146 216h8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="mk-gd" d="M135 221q18-9 31-19" stroke-width="2.5"/>
+              <ellipse class="mk-wh" cx="92" cy="184" rx="21" ry="17"/><ellipse class="mk-wh" cx="208" cy="184" rx="21" ry="17"/>
+              <path class="mk-acs mk-gl" d="M92 176v14M208 176v14" stroke-width="3"/>
+              <path d="M208 190L230 242L198 268" fill="none" stroke="#12203f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="mk-wst" d="M226 248L206 262" stroke-width="14" stroke-linecap="round"/>
+              <circle class="mk-dk" cx="190" cy="270" r="12"/><path class="mk-wst" d="M184 264h12" stroke-width="4" stroke-linecap="round"/>
+              <g id="mkArm">
+                <path d="M94 188L50 224" stroke="#12203f" stroke-width="20" stroke-linecap="round"/>
+                <path class="mk-wst" d="M80 200L64 213" stroke-width="15" stroke-linecap="round"/>
+                <path class="mk-acs mk-gl" d="M70 207l-8 7" stroke-width="3"/>
+                <ellipse class="mk-wh" cx="34" cy="230" rx="15" ry="9" transform="rotate(-35 34 230)"/>
+                <ellipse class="mk-dk" cx="44" cy="226" rx="8" ry="7"/>
+              </g>
+              <g id="mkHead">
+                <rect x="138" y="136" width="24" height="28" fill="#d9ab86"/>
+                <path class="mk-dk" d="M134 158h32l-4 12h-24z"/>
+                <ellipse class="mk-wh" cx="108" cy="100" rx="9" ry="15"/><ellipse class="mk-wh" cx="192" cy="100" rx="9" ry="15"/>
+                <ellipse class="mk-acs mk-gl" cx="105" cy="100" rx="5" ry="10" stroke-width="2.5"/><ellipse class="mk-acs mk-gl" cx="195" cy="100" rx="5" ry="10" stroke-width="2.5"/>
+                <ellipse cx="150" cy="100" rx="40" ry="46" fill="#f1c9a5"/>
+                <g fill="#1a120d"><circle cx="118" cy="66" r="14"/><circle cx="132" cy="58" r="14"/><circle cx="148" cy="55" r="14"/><circle cx="164" cy="58" r="14"/><circle cx="180" cy="66" r="14"/><circle cx="110" cy="82" r="10"/><circle cx="190" cy="82" r="10"/><circle cx="140" cy="68" r="9"/><circle cx="160" cy="68" r="9"/></g>
+                <path d="M118 87q11-6 24 0M158 87q11-6 24 0" stroke="#1a120d" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <g id="mkEyes">
+                  <g id="mkPL"><circle cx="129" cy="101" r="5.5" fill="#1a1a24"/><circle cx="131" cy="99" r="1.6" fill="#fff"/></g>
+                  <g id="mkPR"><circle cx="171" cy="101" r="5.5" fill="#1a1a24"/><circle cx="173" cy="99" r="1.6" fill="#fff"/></g>
+                </g>
+                <rect x="112" y="89" width="35" height="27" rx="9" fill="#9fd0ff" fill-opacity=".15" stroke="#111" stroke-width="3"/>
+                <rect x="153" y="89" width="35" height="27" rx="9" fill="#9fd0ff" fill-opacity=".15" stroke="#111" stroke-width="3"/>
+                <path d="M147 99h6" stroke="#111" stroke-width="3"/>
+                <path d="M150 106q-4 9 3 10" stroke="#c9946e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path id="mkMouth" d="M141 123Q150 129 159 123Q150 129 141 123Z" fill="#5a1a1a" stroke="#7a2e2e" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </svg>
           </div>
         </div>
+
 
         <div class="chatbot-container">
           <div class="chatbot-header">
@@ -549,6 +566,7 @@
     </div>
   </footer>
   <script src="auth.js"></script>
+  <script src="mascot.js"></script>
   <script src="script.js"></script>
 </body>
 
