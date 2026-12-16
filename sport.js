@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (savedTheme === "light") {
 
-        document.body.classList.add("light");
+        document.body.classList.add("light-mode");
 
         themeToggle.textContent = "🌙";
 
@@ -21,9 +21,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     themeToggle.addEventListener("click", () => {
 
-        document.body.classList.toggle("light");
+        document.body.classList.toggle("light-mode");
 
-        if (document.body.classList.contains("light")) {
+        if (document.body.classList.contains("light-mode")) {
 
             localStorage.setItem(
                 "athena-theme",

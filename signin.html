@@ -11,7 +11,10 @@
 
     <link rel="stylesheet" href="stylesignin.css">
   <link rel="stylesheet" href="athena.css" />
+  <link rel="stylesheet" href="uiverse-form.css" />
   <script src="athena.js"></script>
+  <link rel="stylesheet" href="athena-theme.css" />
+  <link rel="stylesheet" href="uiverse.css" />
 </head>
 
 <body>
@@ -31,196 +34,183 @@
                 <span class="logo-text">ATHENA</span>
             </a>
 
-            <div class="signin-card">
+            <svg class="uv-gradients" aria-hidden="true">
+                <defs>
+                    <linearGradient id="uvGradientStroke" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="black"></stop>
+                        <stop offset="100%" stop-color="white"></stop>
+                    </linearGradient>
+                </defs>
+            </svg>
 
-                <div class="card-glow"></div>
-                <div class="texture" aria-hidden="true"></div>
+            <div class="uv-form">
 
-                <div class="signin-header">
-                    <span class="section-tag">WELCOME BACK</span>
+                <span class="uv-title" id="signinTitle">Sign In</span>
 
-                    <h1>
-                        Sign <span>In</span>
-                    </h1>
+                <p class="uv-sub" id="signinSub">
+                    Enter your credentials and return to the fight.
+                </p>
 
-                    <div class="title-line"></div>
+                <form id="signinForm" class="uv-fields" novalidate>
 
-                    <p>
-                        Enter your credentials and return to the fight.
-                    </p>
-                </div>
-
-                <form id="signinForm" novalidate>
-
-                    <div class="input-group">
-                        <label for="email">EMAIL</label>
-
-                        <div class="input-wrapper">
-                            <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M21.6365 5H3L12.2275 12.3636L21.6365 5Z"></path><path d="M16.5 11.5L22.5 6.5V17L16.5 11.5Z"></path><path d="M8 11.5L2 6.5V17L8 11.5Z"></path><path d="M9.5 12.5L2.81805 18.5002H21.6362L15 12.5L12 15L9.5 12.5Z"></path></g></svg>
+                    <div class="uv-field">
+                        <div class="uv-input-container">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <g stroke="url(#uvGradientStroke)" fill="none" stroke-width="1">
+                                <path d="M21.6365 5H3L12.2275 12.3636L21.6365 5Z"></path>
+                                <path d="M16.5 11.5L22.5 6.5V17L16.5 11.5Z"></path>
+                                <path d="M8 11.5L2 6.5V17L8 11.5Z"></path>
+                                <path d="M9.5 12.5L2.81805 18.5002H21.6362L15 12.5L12 15L9.5 12.5Z"></path>
+                            </g>
+                        </svg>
                             <input
+                                class="uv-input"
                                 type="email"
                                 id="email"
-                                placeholder="Enter your email"
+                                placeholder="Email"
                                 autocomplete="email"
+                                aria-label="Email"
                             >
-
-                            <span class="input-line"></span>
                         </div>
-
                         <small class="input-error" id="emailError"></small>
                     </div>
 
-                    <div class="input-group">
-                        <label for="password">PASSWORD</label>
-
-                        <div class="input-wrapper password-wrapper">
-
-                            <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M3.5 15.5503L9.20029 9.85L12.3503 13L11.6 13.7503H10.25L9.8 15.1003L8 16.0003L7.55 18.2503L5.5 19.6003H3.5V15.5503Z"></path><path d="M16 3.5H11L8.5 6L16 13.5L21 8.5L16 3.5Z"></path><path d="M16 10.5L18 8.5L15 5.5H13L12 6.5L16 10.5Z"></path></g></svg>
+                    <div class="uv-field">
+                        <div class="uv-input-container">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <g stroke="url(#uvGradientStroke)" fill="none" stroke-width="1">
+                                <path d="M3.5 15.5503L9.20029 9.85L12.3503 13L11.6 13.7503H10.25L9.8 15.1003L8 16.0003L7.55 18.2503L5.5 19.6003H3.5V15.5503Z"></path>
+                                <path d="M16 3.5H11L8.5 6L16 13.5L21 8.5L16 3.5Z"></path>
+                                <path d="M16 10.5L18 8.5L15 5.5H13L12 6.5L16 10.5Z"></path>
+                            </g>
+                        </svg>
                             <input
+                                class="uv-input"
                                 type="password"
                                 id="password"
-                                placeholder="Enter your password"
+                                placeholder="Password"
                                 autocomplete="current-password"
+                                aria-label="Password"
                             >
-
-                            <button
-                                type="button"
-                                id="togglePassword"
-                                class="password-toggle"
-                            >
-                                SHOW
-                            </button>
-
-                            <span class="input-line"></span>
+                            <button type="button" id="togglePassword" class="uv-show">SHOW</button>
                         </div>
-
                         <small class="input-error" id="passwordError"></small>
                     </div>
 
-                    <div class="signin-options">
-
-                        <label class="remember">
-                            <input
-                                type="checkbox"
-                                id="remember"
-                            >
+                    <div class="uv-options">
+                        <label class="uv-check">
+                            <input type="checkbox" id="remember">
                             <span>Remember me</span>
                         </label>
 
-                        <a href="#" id="forgotPassword" class="forgot">
-                            Forgot Password?
-                        </a>
-
+                        <a href="#" id="forgotPassword" class="uv-link">Forgot password?</a>
                     </div>
 
-                    <button
-                        type="submit"
-                        class="signin-button"
-                        id="signinButton"
-                    >
-                        <span class="button-text">SIGN IN</span>
-                        <span class="button-arrow">→</span>
-                    </button>
+                    <div class="uv-login-button">
+                        <button type="submit" class="uv-input" id="signinButton">
+                            <span class="button-text">Sign In</span>
+                        </button>
+                    </div>
 
-                    <div
-                        class="signin-message"
-                        id="signinMessage"
-                    ></div>
+                    <div class="signin-message" id="signinMessage"></div>
 
                 </form>
 
-                <form id="resetForm" novalidate hidden>
+                <form id="resetForm" class="uv-fields" novalidate hidden>
 
-                    <p class="reset-note" id="resetNote">
+                    <p class="uv-note" id="resetNote">
                         Enter your email and we'll send you a reset code.
                     </p>
 
-                    <div class="input-group">
-                        <label for="resetEmail">EMAIL</label>
-
-                        <div class="input-wrapper">
-                            <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M21.6365 5H3L12.2275 12.3636L21.6365 5Z"></path><path d="M16.5 11.5L22.5 6.5V17L16.5 11.5Z"></path><path d="M8 11.5L2 6.5V17L8 11.5Z"></path><path d="M9.5 12.5L2.81805 18.5002H21.6362L15 12.5L12 15L9.5 12.5Z"></path></g></svg>
+                    <div class="uv-field">
+                        <div class="uv-input-container">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <g stroke="url(#uvGradientStroke)" fill="none" stroke-width="1">
+                                <path d="M21.6365 5H3L12.2275 12.3636L21.6365 5Z"></path>
+                                <path d="M16.5 11.5L22.5 6.5V17L16.5 11.5Z"></path>
+                                <path d="M8 11.5L2 6.5V17L8 11.5Z"></path>
+                                <path d="M9.5 12.5L2.81805 18.5002H21.6362L15 12.5L12 15L9.5 12.5Z"></path>
+                            </g>
+                        </svg>
                             <input
+                                class="uv-input"
                                 type="email"
                                 id="resetEmail"
-                                placeholder="Enter your email"
+                                placeholder="Email"
                                 autocomplete="email"
+                                aria-label="Email"
                             >
-
-                            <span class="input-line"></span>
                         </div>
-
                         <small class="input-error" id="resetEmailError"></small>
                     </div>
 
-                    <div id="resetStep2" hidden>
+                    <div id="resetStep2" class="uv-fields" hidden>
 
-                        <div class="input-group">
-                            <label for="resetCode">RESET CODE</label>
-
-                            <div class="input-wrapper">
-                                <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 8 7.5 9.5 4.4-1.5 7.5-5 7.5-9.5V6L12 3Z"></path><path d="m8.8 12 2.4 2.4 4-4.6"></path></g></svg>
-                            <input
+                        <div class="uv-field">
+                            <div class="uv-input-container">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <g stroke="url(#uvGradientStroke)" fill="none" stroke-width="1">
+                                <path d="M9 4L7 20"></path>
+                                <path d="M17 4L15 20"></path>
+                                <path d="M4 9H21"></path>
+                                <path d="M3 15H20"></path>
+                            </g>
+                        </svg>
+                                <input
+                                    class="uv-input"
                                     type="text"
                                     id="resetCode"
                                     placeholder="6-digit code"
                                     inputmode="numeric"
                                     maxlength="6"
                                     autocomplete="one-time-code"
+                                    aria-label="Reset code"
                                 >
-
-                                <span class="input-line"></span>
                             </div>
-
                             <small class="input-error" id="resetCodeError"></small>
                         </div>
 
-                        <div class="input-group">
-                            <label for="resetPassword">NEW PASSWORD</label>
-
-                            <div class="input-wrapper">
-                                <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M3.5 15.5503L9.20029 9.85L12.3503 13L11.6 13.7503H10.25L9.8 15.1003L8 16.0003L7.55 18.2503L5.5 19.6003H3.5V15.5503Z"></path><path d="M16 3.5H11L8.5 6L16 13.5L21 8.5L16 3.5Z"></path><path d="M16 10.5L18 8.5L15 5.5H13L12 6.5L16 10.5Z"></path></g></svg>
-                            <input
+                        <div class="uv-field">
+                            <div class="uv-input-container">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <g stroke="url(#uvGradientStroke)" fill="none" stroke-width="1">
+                                <path d="M3.5 15.5503L9.20029 9.85L12.3503 13L11.6 13.7503H10.25L9.8 15.1003L8 16.0003L7.55 18.2503L5.5 19.6003H3.5V15.5503Z"></path>
+                                <path d="M16 3.5H11L8.5 6L16 13.5L21 8.5L16 3.5Z"></path>
+                                <path d="M16 10.5L18 8.5L15 5.5H13L12 6.5L16 10.5Z"></path>
+                            </g>
+                        </svg>
+                                <input
+                                    class="uv-input"
                                     type="password"
                                     id="resetPassword"
-                                    placeholder="Create a new password"
+                                    placeholder="New password"
                                     autocomplete="new-password"
+                                    aria-label="New password"
                                 >
-
-                                <span class="input-line"></span>
                             </div>
-
                             <small class="input-error" id="resetPasswordError"></small>
                         </div>
 
                     </div>
 
-                    <button
-                        type="submit"
-                        class="signin-button"
-                        id="resetButton"
-                    >
-                        <span class="button-text">SEND CODE</span>
-                        <span class="button-arrow">→</span>
-                    </button>
+                    <div class="uv-login-button">
+                        <button type="submit" class="uv-input" id="resetButton">
+                            <span class="button-text">SEND CODE</span>
+                        </button>
+                    </div>
 
                     <div class="signin-message" id="resetMessage"></div>
 
-                    <a href="#" id="backToSignin" class="back-to-signin">← Back to sign in</a>
+                    <a href="#" id="backToSignin" class="uv-link uv-back">← Back to sign in</a>
 
                 </form>
 
-                <div class="divider" data-signin-only>
-                    <span>OR</span>
-                </div>
+                <p class="uv-foot" data-signin-only>
+                    Don't have an ATHENA account?
+                    <a href="join.html" id="createAccount" class="uv-link">Create account</a>
+                </p>
 
-                <div class="register-link" data-signin-only>
-                    <p>Don't have an ATHENA account?</p>
-
-                    <a href="join.html" id="createAccount">
-                        CREATE ACCOUNT
-                    </a>
-                </div>
+                <div class="uv-texture"></div>
 
             </div>
 
@@ -235,5 +225,6 @@
     <script src="auth.js"></script>
     <script src="signinscript.js"></script>
 
+<script src="uiverse.js"></script>
 </body>
 </html>

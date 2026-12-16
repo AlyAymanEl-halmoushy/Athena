@@ -186,7 +186,7 @@ joinForm.addEventListener("submit", async (event) => {
     /* ==================== CREATE THE ACCOUNT ==================== */
 
     createButton.disabled = true;
-    createButton.textContent = "CREATING...";
+    createButton.textContent = "Creating...";
 
     try {
         await AthenaAuth.register({
@@ -195,7 +195,7 @@ joinForm.addEventListener("submit", async (event) => {
             password: password.value
         });
 
-        createButton.textContent = "ACCOUNT CREATED ✓";
+        createButton.textContent = "Account created ✓";
 
         setTimeout(() => {
             window.location.href = "index.html?joined=true";
@@ -204,7 +204,7 @@ joinForm.addEventListener("submit", async (event) => {
     } catch (error) {
 
         createButton.disabled = false;
-        createButton.textContent = "CREATE ACCOUNT →";
+        createButton.textContent = "Create Account";
 
         const fields = {
             name: [fullName, nameError],

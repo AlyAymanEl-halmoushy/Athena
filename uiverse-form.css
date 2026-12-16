@@ -1,0 +1,411 @@
+/* =========================================================
+   LOGIN / SIGN UP FORM
+   From Uiverse.io by Smit-Prajapati (MIT License).
+   Used by signin.html and join.html. Class names start with
+   "uv-" so athena.css leaves the lines and gradients alone.
+   ========================================================= */
+
+/* shared gradient used by the little stroke icons (drawn once per page) */
+.uv-gradients {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.uv-form {
+    position: relative;
+    isolation: isolate;
+    width: min(92vw, 420px);
+    padding: 2.4rem 2.6rem;
+    display: grid;
+    gap: 1.7rem;
+    border: 1px solid transparent;
+    -o-border-image: linear-gradient(transparent, var(--gold-light), transparent) 1;
+    border-image: linear-gradient(transparent, var(--gold-light), transparent) 1;
+    border-width: 0 2px 0 2px;
+    background:
+        radial-gradient(100% 61.73% at 100% 50%, rgba(255, 224, 166, 0.05) 0%, transparent 100%),
+        radial-gradient(91.09% 56.23% at 0% 50%, rgba(255, 224, 166, 0.05) 0%, transparent 100%),
+        #050505;
+}
+
+.uv-form::before,
+.uv-form::after {
+    content: "";
+    position: absolute;
+    border: inherit;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.uv-form::before {
+    inset: -1rem;
+    opacity: 15%;
+}
+
+.uv-form::after {
+    inset: -2rem;
+    opacity: 5%;
+}
+
+.uv-title {
+    background: linear-gradient(rgb(220, 220, 220), rgb(120, 120, 120));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-family: var(--font-heading, 'Black Ops One', Impact, sans-serif);
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.35rem;
+    text-align: center;
+}
+
+.uv-sub {
+    margin: -0.9rem 0 0;
+    color: #8b8b8b;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.uv-fields {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+}
+
+.uv-field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.uv-input-container {
+    display: flex;
+    align-items: center;
+    background: radial-gradient(
+        47.3% 73.08% at 50% 94.23%,
+        rgba(255, 255, 255, 0.1) 5%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    border: 1px solid transparent;
+    -o-border-image: radial-gradient(circle, rgba(255, 255, 255, 0.445) 0%, rgba(0, 0, 0, 0) 100%) 1;
+    border-image: radial-gradient(circle, rgba(255, 255, 255, 0.445) 0%, rgba(0, 0, 0, 0) 100%) 1;
+    border-width: 0 0 1px 0;
+}
+
+.uv-input-container svg {
+    flex: 0 0 24px;
+    stroke: grey;
+}
+
+.uv-input-container svg g {
+    transition: all 0.2s ease-in-out;
+}
+
+.uv-input-container .uv-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 1rem;
+    background: none;
+    border: none;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+.uv-input-container .uv-input::placeholder {
+    color: #7d7d7d;
+}
+
+.uv-input-container .uv-input:focus {
+    outline: none;
+    color: var(--gold-light);
+}
+
+.uv-input-container .uv-input:-webkit-autofill {
+    -webkit-text-fill-color: var(--gold-light);
+    box-shadow: 0 0 0 1000px #0b0b0b inset;
+    caret-color: var(--gold-light);
+}
+
+.uv-input-container:focus-within {
+    background: radial-gradient(
+        47.3% 73.08% at 50% 94.23%,
+        rgba(255, 224, 166, 0.1) 5%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    -o-border-image: radial-gradient(circle, var(--gold-light) 0%, transparent 100%) 1;
+    border-image: radial-gradient(circle, var(--gold-light) 0%, transparent 100%) 1;
+}
+
+.uv-input-container:focus-within svg g {
+    stroke: var(--gold-light);
+}
+
+/* a field that failed validation */
+.uv-input-container:has(.invalid) {
+    -o-border-image: radial-gradient(circle, #ff7b7b 0%, transparent 100%) 1;
+    border-image: radial-gradient(circle, #ff7b7b 0%, transparent 100%) 1;
+}
+
+.uv-show {
+    padding: 0 0.4rem;
+    background: none;
+    border: 0;
+    color: #8b8b8b;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.uv-show:hover {
+    color: var(--gold-light);
+}
+
+.uv-field .input-error,
+.uv-field .error,
+.uv-error {
+    display: block;
+    margin: 0;
+    color: #ff8a8a;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.uv-field .input-error:empty,
+.uv-field .error:empty,
+.uv-error:empty {
+    display: none;
+}
+
+.uv-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #8b8b8b;
+    font-size: 12px;
+}
+
+.uv-check {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    cursor: pointer;
+}
+
+.uv-check input {
+    margin: 0;
+    accent-color: var(--gold-light);
+    cursor: pointer;
+}
+
+.uv-check-top {
+    align-items: flex-start;
+    line-height: 1.5;
+}
+
+.uv-link {
+    color: var(--gold-light);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.uv-link:hover {
+    text-decoration: underline;
+}
+
+.uv-foot {
+    margin: 0;
+    color: #8b8b8b;
+    font-size: 12px;
+    text-align: center;
+}
+
+.uv-back {
+    display: block;
+    text-align: center;
+}
+
+.uv-note {
+    margin: 0;
+    color: #8b8b8b;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.uv-strength {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+}
+
+.uv-strength-bar {
+    flex: 1;
+    height: 3px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.uv-strength-bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--gold-light);
+    transition: width 0.3s ease;
+}
+
+.uv-strength-text {
+    color: #8b8b8b;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+/* ---------- the button with the golden edges ---------- */
+
+.uv-login-button {
+    position: relative;
+    width: 100%;
+    justify-self: center;
+    transition: all 0.2s ease-in-out;
+}
+
+.uv-login-button .uv-input {
+    width: 100%;
+    padding: 1rem;
+    background:
+        radial-gradient(100% 45% at 100% 50%, rgba(255, 224, 166, 0.084) 0%, rgba(115, 115, 115, 0) 100%),
+        radial-gradient(100% 45% at 0% 50%, rgba(255, 224, 166, 0.084) 0%, rgba(115, 115, 115, 0) 100%);
+    border: 1px solid transparent;
+    -o-border-image: linear-gradient(transparent, var(--gold-light), transparent) 1;
+    border-image: linear-gradient(transparent, var(--gold-light), transparent) 1;
+    border-width: 0 1px 0 1px;
+    color: var(--gold-light);
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.uv-login-button .uv-input:focus {
+    outline: none;
+}
+
+.uv-login-button .uv-input:disabled {
+    cursor: wait;
+    opacity: 0.55;
+}
+
+.uv-login-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(0deg, rgba(255, 255, 255, 0.3764705882) 0.5px, transparent 0.5px);
+    background-size: 0.1px 3px;
+    mix-blend-mode: soft-light;
+    -webkit-mask-image:
+        radial-gradient(40% 45% at 100% 50%, white 0%, transparent 100%),
+        radial-gradient(40% 45% at 0% 50%, white 0%, transparent 100%);
+    mask-image:
+        radial-gradient(40% 45% at 100% 50%, white 0%, transparent 100%),
+        radial-gradient(40% 45% at 0% 50%, white 0%, transparent 100%);
+}
+
+.uv-login-button:hover {
+    width: 105%;
+}
+
+.uv-login-button:active {
+    width: 95%;
+}
+
+.uv-login-button:has(:disabled):hover,
+.uv-login-button:has(:disabled):active {
+    width: 100%;
+}
+
+.uv-texture {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(0deg, #ffffff 1px, transparent 1px);
+    background-size: 1px 5px;
+    mix-blend-mode: soft-light;
+    -webkit-mask-image:
+        radial-gradient(30% 45% at 100% 50%, white 0%, transparent 100%),
+        radial-gradient(30% 45% at 0% 50%, white 0%, transparent 100%);
+    mask-image:
+        radial-gradient(30% 45% at 100% 50%, white 0%, transparent 100%),
+        radial-gradient(30% 45% at 0% 50%, white 0%, transparent 100%);
+}
+
+@keyframes uvFlicker {
+    0%   { filter: brightness(100%); }
+    10%  { filter: brightness(80%); }
+    20%  { filter: brightness(120%); }
+    30%  { filter: brightness(90%); }
+    40%  { filter: brightness(110%); }
+    50%  { filter: brightness(100%); }
+    60%  { filter: brightness(85%); }
+    70%  { filter: brightness(95%); }
+    80%  { filter: brightness(105%); }
+    90%  { filter: brightness(115%); }
+    100% { filter: brightness(100%); }
+}
+
+@keyframes uvMovingLines {
+    0%   { background-position: 0 0; }
+    100% { background-position: 0 5px; }
+}
+
+@keyframes uvShake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+}
+
+/* the flicker and moving lines only run for people who allow motion */
+@media (prefers-reduced-motion: no-preference) {
+    .uv-login-button:hover:not(:has(:disabled)) {
+        animation: uvFlicker 0.5s infinite;
+    }
+
+    .uv-texture {
+        animation: uvMovingLines 1s linear infinite;
+    }
+
+    .uv-form.shake {
+        animation: uvShake 0.4s;
+    }
+}
+
+@media (max-width: 560px) {
+    .uv-form {
+        padding: 2rem 1.6rem;
+    }
+
+    .uv-form::before {
+        inset: -0.6rem;
+    }
+
+    .uv-form::after {
+        inset: -0.95rem;
+    }
+
+    .uv-title {
+        font-size: 1.7rem;
+        letter-spacing: 0.25rem;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}

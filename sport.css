@@ -6,8 +6,8 @@
     --card: #171717;
     --text: #ffffff;
     --muted: #a5a5a5;
-    --gold: #e5b94c;
-    --gold-light: #f2ce68;
+    --gold: var(--gold);
+    --gold-light: var(--gold-light);
     --border: rgba(255, 255, 255, 0.09);
 
     --font-heading: "Black Ops One", Impact, "Arial Black", sans-serif;
@@ -238,7 +238,7 @@ body.light .navbar {
     transform: translateY(-4px);
 
     box-shadow:
-        0 12px 30px rgba(229, 185, 76, 0.25);
+        0 12px 30px rgba(var(--accent-rgb), 0.25);
 }
 
 
@@ -314,7 +314,7 @@ body.light .navbar {
     transform: translateY(-8px);
 
     border-color:
-        rgba(229, 185, 76, 0.45);
+        rgba(var(--accent-rgb), 0.45);
 }
 
 .card-icon {
@@ -371,7 +371,7 @@ body.light .navbar {
     transform: translateY(-6px);
 
     border-color:
-        rgba(229, 185, 76, 0.45);
+        rgba(var(--accent-rgb), 0.45);
 }
 
 .number {

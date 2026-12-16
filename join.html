@@ -12,7 +12,10 @@
 
     <link rel="stylesheet" href="join.css">
   <link rel="stylesheet" href="athena.css" />
+  <link rel="stylesheet" href="uiverse-form.css" />
   <script src="athena.js"></script>
+  <link rel="stylesheet" href="athena-theme.css" />
+  <link rel="stylesheet" href="uiverse.css" />
 </head>
 
 <body>
@@ -76,138 +79,137 @@
         </div>
 
 
-        <div class="join-card">
-            <div class="texture" aria-hidden="true"></div>
+        <svg class="uv-gradients" aria-hidden="true">
+            <defs>
+                <linearGradient id="uvGradientStroke" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="black"></stop>
+                    <stop offset="100%" stop-color="white"></stop>
+                </linearGradient>
+            </defs>
+        </svg>
 
-            <div class="card-top">
-                <span>CREATE ACCOUNT</span>
-                <span class="card-number">01</span>
-            </div>
+        <div class="uv-form">
 
+            <span class="uv-title">Create Account</span>
 
-            <form id="joinForm" novalidate>
+            <form id="joinForm" class="uv-fields" novalidate>
 
-                <div class="form-group">
-                    <label for="fullName">FULL NAME</label>
-
-                    <div class="field-wrap">
-                        <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M12 12.5a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Z"></path><path d="M3.5 20.5c.6-4 3.8-6 8.5-6s7.9 2 8.5 6H3.5Z"></path></g></svg>
+                <div class="uv-field">
+                    <div class="uv-input-container">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <g stroke="url(#uvGradientStroke)" fill="none" stroke-width="1">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M4 20C4 16 7.6 14 12 14C16.4 14 20 16 20 20Z"></path>
+                            </g>
+                        </svg>
                         <input
-                        type="text"
-                        id="fullName"
-                        placeholder="Enter your full name"
-                        autocomplete="name"
-                    >
+                            class="uv-input"
+                            type="text"
+                            id="fullName"
+                            placeholder="Full name"
+                            autocomplete="name"
+                            aria-label="Full name"
+                        >
                     </div>
-
                     <small class="error" id="nameError"></small>
                 </div>
 
-
-                <div class="form-group">
-                    <label for="email">EMAIL ADDRESS</label>
-
-                    <div class="field-wrap">
-                        <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M21.6365 5H3L12.2275 12.3636L21.6365 5Z"></path><path d="M16.5 11.5L22.5 6.5V17L16.5 11.5Z"></path><path d="M8 11.5L2 6.5V17L8 11.5Z"></path><path d="M9.5 12.5L2.81805 18.5002H21.6362L15 12.5L12 15L9.5 12.5Z"></path></g></svg>
+                <div class="uv-field">
+                    <div class="uv-input-container">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <g stroke="url(#uvGradientStroke)" fill="none" stroke-width="1">
+                                <path d="M21.6365 5H3L12.2275 12.3636L21.6365 5Z"></path>
+                                <path d="M16.5 11.5L22.5 6.5V17L16.5 11.5Z"></path>
+                                <path d="M8 11.5L2 6.5V17L8 11.5Z"></path>
+                                <path d="M9.5 12.5L2.81805 18.5002H21.6362L15 12.5L12 15L9.5 12.5Z"></path>
+                            </g>
+                        </svg>
                         <input
-    type="email"
-    id="email"
-    placeholder="Enter your email"
-    required
->
+                            class="uv-input"
+                            type="email"
+                            id="email"
+                            placeholder="Email"
+                            autocomplete="email"
+                            aria-label="Email"
+                        >
                     </div>
-
                     <small class="error" id="emailError"></small>
                 </div>
 
-
-                <div class="form-group">
-                    <label for="password">PASSWORD</label>
-
-                    <div class="password-wrapper">
-
-                        <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M3.5 15.5503L9.20029 9.85L12.3503 13L11.6 13.7503H10.25L9.8 15.1003L8 16.0003L7.55 18.2503L5.5 19.6003H3.5V15.5503Z"></path><path d="M16 3.5H11L8.5 6L16 13.5L21 8.5L16 3.5Z"></path><path d="M16 10.5L18 8.5L15 5.5H13L12 6.5L16 10.5Z"></path></g></svg>
+                <div class="uv-field">
+                    <div class="uv-input-container">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <g stroke="url(#uvGradientStroke)" fill="none" stroke-width="1">
+                                <path d="M3.5 15.5503L9.20029 9.85L12.3503 13L11.6 13.7503H10.25L9.8 15.1003L8 16.0003L7.55 18.2503L5.5 19.6003H3.5V15.5503Z"></path>
+                                <path d="M16 3.5H11L8.5 6L16 13.5L21 8.5L16 3.5Z"></path>
+                                <path d="M16 10.5L18 8.5L15 5.5H13L12 6.5L16 10.5Z"></path>
+                            </g>
+                        </svg>
                         <input
+                            class="uv-input"
                             type="password"
                             id="password"
                             placeholder="Create a password"
                             autocomplete="new-password"
+                            aria-label="Password"
                         >
-
-                        <button
-                            type="button"
-                            class="password-toggle"
-                            id="passwordToggle"
-                        >
-                            SHOW
-                        </button>
-
+                        <button type="button" class="uv-show" id="passwordToggle">SHOW</button>
                     </div>
 
-                    <div class="password-strength">
-                        <div class="strength-bar">
+                    <div class="uv-strength">
+                        <div class="uv-strength-bar">
                             <span id="strengthBar"></span>
                         </div>
-
-                        <span id="strengthText">
-                            PASSWORD STRENGTH
-                        </span>
+                        <span class="uv-strength-text" id="strengthText">PASSWORD STRENGTH</span>
                     </div>
 
                     <small class="error" id="passwordError"></small>
                 </div>
 
-
-                <div class="form-group">
-                    <label for="confirmPassword">CONFIRM PASSWORD</label>
-
-                    <div class="field-wrap">
-                        <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1"><path d="M3.5 15.5503L9.20029 9.85L12.3503 13L11.6 13.7503H10.25L9.8 15.1003L8 16.0003L7.55 18.2503L5.5 19.6003H3.5V15.5503Z"></path><path d="M16 3.5H11L8.5 6L16 13.5L21 8.5L16 3.5Z"></path><path d="M16 10.5L18 8.5L15 5.5H13L12 6.5L16 10.5Z"></path></g></svg>
+                <div class="uv-field">
+                    <div class="uv-input-container">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <g stroke="url(#uvGradientStroke)" fill="none" stroke-width="1">
+                                <path d="M3.5 15.5503L9.20029 9.85L12.3503 13L11.6 13.7503H10.25L9.8 15.1003L8 16.0003L7.55 18.2503L5.5 19.6003H3.5V15.5503Z"></path>
+                                <path d="M16 3.5H11L8.5 6L16 13.5L21 8.5L16 3.5Z"></path>
+                                <path d="M16 10.5L18 8.5L15 5.5H13L12 6.5L16 10.5Z"></path>
+                            </g>
+                        </svg>
                         <input
-                        type="password"
-                        id="confirmPassword"
-                        placeholder="Confirm your password"
-                        autocomplete="new-password"
-                    >
+                            class="uv-input"
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            aria-label="Confirm password"
+                        >
                     </div>
-
                     <small class="error" id="confirmError"></small>
                 </div>
 
+                <div class="uv-field">
+                    <label class="uv-check uv-check-top">
+                        <input type="checkbox" id="terms">
+                        <span>
+                            I agree to the
+                            <a href="#" class="uv-link">Terms &amp; Conditions</a>
+                        </span>
+                    </label>
+                    <small class="error" id="termsError"></small>
+                </div>
 
-                <label class="terms">
-
-                    <input
-                        type="checkbox"
-                        id="terms"
-                    >
-
-                    <span>
-                        I agree to the
-                        <a href="#">Terms & Conditions</a>
-                    </span>
-
-                </label>
-
-                <small class="error terms-error" id="termsError"></small>
-
-
-<button type="submit" class="btn btn-primary" id="createAccount">
-    CREATE ACCOUNT →
-</button>
+                <div class="uv-login-button">
+                    <button type="submit" class="uv-input" id="createAccount">Create Account</button>
+                </div>
 
             </form>
 
+            <p class="uv-foot">
+                Already have an account?
+                <a href="signin.html" class="uv-link">Sign in</a>
+            </p>
 
-            <div class="login-footer">
-
-                <span>Already have an account?</span>
-
-                <a href="signin.html">
-                    SIGN IN →
-                </a>
-
-            </div>
+            <div class="uv-texture"></div>
 
         </div>
 
@@ -226,5 +228,6 @@
 <script src="auth.js"></script>
 <script src="join.js"></script>
 
+<script src="uiverse.js"></script>
 </body>
 </html>

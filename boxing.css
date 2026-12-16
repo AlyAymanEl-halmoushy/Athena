@@ -4,11 +4,11 @@
     --bg: #0a0a0a;
     --bg-soft: #111111;
     --card: #151515;
-    --gold: #c9a227;
-    --gold-light: #e5c45a;
+    --gold: var(--gold);
+    --gold-light: var(--gold-light);
     --white: #f5f5f5;
     --muted: #9b9b9b;
-    --border: rgba(201, 162, 39, 0.25);
+    --border: rgba(var(--accent-rgb), 0.25);
 }
 
 * {
@@ -76,13 +76,13 @@ button {
     height: 55px;
     object-fit: contain;
     display: block;
-    filter: drop-shadow(0 0 7px rgba(201, 162, 39, 0.3));
+    filter: drop-shadow(0 0 7px rgba(var(--accent-rgb), 0.3));
     transition: 0.3s ease;
 }
 
 .logo:hover img {
     transform: scale(1.08);
-    filter: drop-shadow(0 0 15px rgba(201, 162, 39, 0.65));
+    filter: drop-shadow(0 0 15px rgba(var(--accent-rgb), 0.65));
 }
 
 .nav-actions {
@@ -112,7 +112,7 @@ button {
 .btn-primary:hover {
     background: var(--gold-light);
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(201, 162, 39, 0.25);
+    box-shadow: 0 8px 25px rgba(var(--accent-rgb), 0.25);
 }
 
 .btn-outline {
@@ -130,7 +130,7 @@ button {
 .theme-toggle {
     width: 42px;
     height: 42px;
-    border: 1px solid rgba(201, 162, 39, 0.5);
+    border: 1px solid rgba(var(--accent-rgb), 0.5);
     background: transparent;
     color: var(--gold-light);
     display: flex;
@@ -162,7 +162,7 @@ button {
     background:
         radial-gradient(
             circle at 75% 45%,
-            rgba(201, 162, 39, 0.16),
+            rgba(var(--accent-rgb), 0.16),
             transparent 30%
         ),
         linear-gradient(
@@ -253,7 +253,7 @@ button {
     background:
         radial-gradient(
             circle at 80% 20%,
-            rgba(201, 162, 39, 0.07),
+            rgba(var(--accent-rgb), 0.07),
             transparent 30%
         ),
         var(--bg);
@@ -365,11 +365,11 @@ button {
     top: 100px;
     width: 360px;
     height: 360px;
-    border: 1px solid rgba(201, 162, 39, 0.07);
+    border: 1px solid rgba(var(--accent-rgb), 0.07);
     border-radius: 50%;
     box-shadow:
-        0 0 0 35px rgba(201, 162, 39, 0.025),
-        0 0 0 70px rgba(201, 162, 39, 0.015);
+        0 0 0 35px rgba(var(--accent-rgb), 0.025),
+        0 0 0 70px rgba(var(--accent-rgb), 0.015);
     pointer-events: none;
 }
 
@@ -471,7 +471,7 @@ body.light-mode .sport-section {
     background:
         radial-gradient(
             circle at 80% 20%,
-            rgba(201, 162, 39, 0.1),
+            rgba(var(--accent-rgb), 0.1),
             transparent 30%
         ),
         var(--bg);

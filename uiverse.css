@@ -1,0 +1,274 @@
+/* =========================================================
+   UIVERSE ELEMENTS  (MIT License - https://uiverse.io)
+   - theme switch ........ by LeonKohli (variation of Creatlydev's switch)
+   - "Buy Tickets" button  by cssbuttons-io
+   - "Back to top" button  by vinodjangid07
+   The login / sign up form (Smit-Prajapati) is in uiverse-form.css.
+   Every class starts with "uv-" so athena.css leaves them alone.
+   ========================================================= */
+
+
+/* ---------- theme switch (moon <-> sun) ---------- */
+
+.uv-switch {
+    position: relative;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #ffffff;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.uv-switch .uv-icon {
+    grid-column: 1 / 1;
+    grid-row: 1 / 1;
+    display: grid;
+    place-items: center;
+    transition: transform 500ms;
+}
+
+.uv-switch .uv-icon--moon {
+    transition-delay: 200ms;
+}
+
+.uv-switch .uv-icon--moon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.uv-switch .uv-icon--sun {
+    width: 26px;
+    height: 26px;
+    transform: scale(0);
+}
+
+.uv-switch .uv-icon--sun svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* light mode: the moon spins away and the sun spins in
+   (the sport pages use body.light, the other pages use body.light-mode) */
+body.light .uv-switch .uv-icon--moon,
+body.light-mode .uv-switch .uv-icon--moon {
+    transform: rotate(360deg) scale(0);
+}
+
+body.light .uv-switch .uv-icon--sun,
+body.light-mode .uv-switch .uv-icon--sun {
+    transition-delay: 200ms;
+    transform: scale(1) rotate(360deg);
+}
+
+
+/* ---------- "Buy Tickets" button ---------- */
+
+.uv-fancy {
+    --uv-ink: var(--gold);      /* border, line and text */
+    --uv-gap: #121212;      /* must match the card behind the button */
+    --uv-on: #111111;       /* text on the filled (hover) state */
+
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 1.25em 2em;
+    overflow: visible;
+    background-color: transparent;
+    border: 2px solid var(--uv-ink);
+    border-radius: 0;
+    color: var(--uv-ink);
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.uv-fancy::before {
+    content: " ";
+    position: absolute;
+    top: 50%;
+    left: 1.5em;
+    width: 1.5625rem;
+    height: 2px;
+    background: var(--uv-ink);
+    transform: translateY(-50%);
+    transform-origin: center;
+    transition: background 0.3s linear, width 0.3s linear;
+}
+
+.uv-fancy .uv-text {
+    display: block;
+    padding-left: 2em;
+    color: var(--uv-ink);
+    font-size: 1.125em;
+    line-height: 1.33333em;
+    text-align: left;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s ease-in-out;
+}
+
+.uv-fancy .uv-key-top {
+    position: absolute;
+    top: -2px;
+    left: 0.625rem;
+    width: 1.5625rem;
+    height: 2px;
+    background: var(--uv-gap);
+    transition: width 0.5s ease-out, left 0.3s ease-out;
+}
+
+.uv-fancy .uv-key-b1 {
+    position: absolute;
+    right: 1.875rem;
+    bottom: -2px;
+    width: 1.5625rem;
+    height: 2px;
+    background: var(--uv-gap);
+    transition: width 0.5s ease-out, right 0.3s ease-out;
+}
+
+.uv-fancy .uv-key-b2 {
+    position: absolute;
+    right: 0.625rem;
+    bottom: -2px;
+    width: 0.625rem;
+    height: 2px;
+    background: var(--uv-gap);
+    transition: width 0.5s ease-out, right 0.3s ease-out;
+}
+
+.uv-fancy:hover {
+    color: var(--uv-on);
+    background: var(--uv-ink);
+}
+
+.uv-fancy:hover::before {
+    width: 0.9375rem;
+    background: var(--uv-on);
+}
+
+.uv-fancy:hover .uv-text {
+    padding-left: 1.5em;
+    color: var(--uv-on);
+}
+
+.uv-fancy:hover .uv-key-top {
+    left: -2px;
+    width: 0;
+}
+
+.uv-fancy:hover .uv-key-b1,
+.uv-fancy:hover .uv-key-b2 {
+    right: 0;
+    width: 0;
+}
+
+body.light-mode .uv-fancy {
+    --uv-ink: #111111;
+    --uv-gap: #ffffff;
+    --uv-on: #ffffff;
+}
+
+
+/* ---------- "Back to top" button ---------- */
+
+.uv-top {
+    position: fixed;
+    right: 26px;
+    bottom: 26px;
+    z-index: 900;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: rgb(20, 20, 20);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.28);
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    transition-duration: 0.3s;
+    transition-property: width, border-radius, background-color, opacity, transform, visibility;
+
+    /* hidden until the page is scrolled */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+}
+
+.uv-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.uv-top .uv-top-icon {
+    width: 12px;
+    transition-duration: 0.3s;
+}
+
+.uv-top .uv-top-icon path {
+    fill: #ffffff;
+}
+
+.uv-top::before {
+    content: "Back to Top";
+    position: absolute;
+    bottom: -20px;
+    color: #111111;
+    font-size: 0;
+}
+
+.uv-top:hover {
+    width: 140px;
+    border-radius: 50px;
+    background-color: var(--gold);
+}
+
+.uv-top:hover .uv-top-icon {
+    transform: translateY(-200%);
+}
+
+.uv-top:hover::before {
+    bottom: unset;
+    font-size: 13px;
+    opacity: 1;
+}
+
+@media (max-width: 560px) {
+    .uv-top {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uv-switch .uv-icon,
+    .uv-fancy,
+    .uv-fancy * ,
+    .uv-top {
+        transition-duration: 0.01s;
+        transition-delay: 0s;
+    }
+}

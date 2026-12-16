@@ -1,0 +1,56 @@
+/* =========================================================
+   ATHENA COLOUR SYSTEM  (load this LAST in every page)
+
+   Light : cream paper #F6EBCE, brick red #c14747, deep green text
+   Dark  : slate blue #2F4A63, mint #CFEAE0, a softer coral accent
+
+   Both themes use the same idea: one warm accent (red / coral),
+   one calm base, and text taken from the green family.
+   Change a colour here and it changes everywhere.
+   ========================================================= */
+
+:root {
+    /* dark theme (default) */
+    --bg: #1e3142;
+    --bg-soft: #243a4e;
+    --card: #2f4a63;
+    --card-2: #38567a;
+    --border: rgba(207, 234, 224, 0.16);
+    --text: #cfeae0;
+    --muted: #9fbdb3;
+    --white: #e9f6f1;
+
+    --gold: #e8756a;            /* accent: coral, the brick red lifted for dark backgrounds */
+    --gold-light: #f2998d;
+    --accent-rgb: 232, 117, 106;
+    --on-accent: #1e3142;       /* text on accent buttons */
+}
+
+body.light-mode,
+body.light {
+    --bg: #f6ebce;
+    --bg-soft: #efe2bf;
+    --card: #fbf4de;
+    --card-2: #efe2bf;
+    --border: rgba(31, 74, 61, 0.18);
+    --text: #1f4a3d;
+    --muted: #55705f;
+    --white: #1f4a3d;
+
+    --gold: #c14747;            /* accent: brick red */
+    --gold-light: #a53a3a;
+    --accent-rgb: 193, 71, 71;
+    --on-accent: #ffffff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* buttons that sit on the accent colour use the readable text colour */
+.btn-primary,
+.hero-btn,
+.uv-top:hover::before {
+    color: var(--on-accent);
+}

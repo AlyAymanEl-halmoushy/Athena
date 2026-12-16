@@ -13,13 +13,14 @@ const emailError = document.getElementById("emailError");
 const passwordError = document.getElementById("passwordError");
 
 const signinButton = document.getElementById("signinButton");
+const signinButtonText = signinButton.querySelector(".button-text");
 const signinMessage = document.getElementById("signinMessage");
 
 const togglePassword = document.getElementById("togglePassword");
 const remember = document.getElementById("remember");
 
 const forgotPassword = document.getElementById("forgotPassword");
-const signinCard = document.querySelector(".signin-card");
+const signinCard = document.querySelector(".uv-form");
 
 // reset password panel
 const resetForm = document.getElementById("resetForm");
@@ -40,12 +41,10 @@ const signinOnlyParts = document.querySelectorAll("[data-signin-only]");
 let resetStep = 1;
 
 // page heading (swapped while the reset panel is open)
-const headerTag = document.querySelector(".signin-header .section-tag");
-const headerTitle = document.querySelector(".signin-header h1");
-const headerText = document.querySelector(".signin-header p");
+const headerTitle = document.getElementById("signinTitle");
+const headerText = document.getElementById("signinSub");
 const original = {
-    tag: headerTag.textContent,
-    title: headerTitle.innerHTML,
+    title: headerTitle.textContent,
     text: headerText.textContent.trim()
 };
 
@@ -129,6 +128,7 @@ signinForm.addEventListener("submit", async function (event) {
 
     signinButton.classList.add("loading");
     signinButton.disabled = true;
+    signinButtonText.textContent = "Signing in...";
 
     try {
         const user = await AthenaAuth.login({
@@ -152,6 +152,7 @@ signinForm.addEventListener("submit", async function (event) {
     } catch (error) {
         signinButton.classList.remove("loading");
         signinButton.disabled = false;
+        signinButtonText.textContent = "Sign In";
         setMessage(signinMessage, error.message, "error");
         shake();
     }
@@ -179,8 +180,7 @@ function showReset(show) {
     signinOnlyParts.forEach(function (el) { el.hidden = show; });
 
     if (show) {
-        headerTag.textContent = "ACCOUNT RECOVERY";
-        headerTitle.innerHTML = "Reset <span>Password</span>";
+        headerTitle.textContent = "Reset Password";
         headerText.textContent = "Get back into your account.";
         resetStep = 1;
         resetStep2.hidden = true;
@@ -196,12 +196,8 @@ function showReset(show) {
         setMessage(resetMessage, "", "");
         resetEmail.focus();
     } else {
-        headerTag.textContent = original.tag;
-        headerTitle.innerHTML = original.title;
+        headerTitle.textContent = original.title;
         headerText.textContent = original.text;
-        // the sign-in form is shown again: skip its slow entrance animation
-        signinForm.classList.add("no-intro");
-        signinOnlyParts.forEach(function (el) { el.classList.add("no-intro"); });
         passwordInput.value = "";
         emailInput.focus();
     }
